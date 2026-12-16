@@ -1,0 +1,3278 @@
+<!doctype html>
+<html lang="en" data-visualize-standalone>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Overdue Chat</title>
+<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
+
+</head>
+<body>
+<iframe id="codex-visualization" sandbox="allow-scripts" referrerpolicy="no-referrer" title="Overdue Chat" data-srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot; data-visualize-standalone&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; &#x27;wasm-unsafe-eval&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src &#x27;unsafe-inline&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;title&gt;Overdue Chat&lt;/title&gt;
+&lt;style&gt;:root {
+  color-scheme: light dark;
+  background-color: var(
+    --background,
+    var(--color-background-primary, light-dark(rgb(255 255 255), rgb(24 24 24)))
+  ) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: var(
+    --color-background-primary,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --card: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  --card-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --popover: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255), rgb(45 45 45))
+  );
+  --popover-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --primary: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --primary-foreground: var(
+    --color-text-inverse,
+    light-dark(rgb(255 255 255), rgb(13 13 13))
+  );
+  --secondary: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%))
+  );
+  --secondary-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: var(
+    --color-text-secondary,
+    light-dark(rgb(0 0 0 / 60%), rgb(255 255 255 / 49.8%))
+  );
+  --accent: var(
+    --color-background-info,
+    light-dark(rgb(229 242 255), rgb(13 39 63))
+  );
+  --accent-foreground: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --destructive: var(
+    --color-text-warning,
+    light-dark(rgb(226 85 7), rgb(255 133 73))
+  );
+  --border: var(
+    --color-border-secondary,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+  --input: var(
+    --color-border-primary,
+    light-dark(
+      rgb(26 28 31 / 11.8%),
+      color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+    )
+  );
+  --ring: var(
+    --color-ring-primary,
+    light-dark(rgb(51 156 255), rgb(131 195 255 / 76%))
+  );
+  --font-size-base: var(--font-text-md-size, 16px);
+  --blue: light-dark(rgb(51 156 255), rgb(51 156 255));
+  --orange: light-dark(rgb(226 85 7), rgb(251 106 34));
+  --green: light-dark(rgb(0 162 64), rgb(64 201 119));
+  --red: light-dark(rgb(224 46 42), rgb(255 103 100));
+  --purple: light-dark(rgb(146 79 247), rgb(173 123 249));
+  --yellow: light-dark(rgb(255 195 0), rgb(255 210 64));
+  --viz-series-1: light-dark(rgb(51 156 255), rgb(131 195 255));
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  /* Keep explicit Plot ranges and sibling HTML keys on the page palette. */
+  --viz-page-series-1: var(--viz-series-1);
+  --viz-page-series-2: var(--viz-series-2);
+  --viz-page-series-3: var(--viz-series-3);
+  --viz-page-series-4: var(--viz-series-4);
+  --viz-page-series-5: var(--viz-series-5);
+  --viz-page-series-6: var(--viz-series-6);
+  --font-sans:
+    -apple-system-body, ui-sans-serif, -apple-system, system-ui, &quot;Segoe UI&quot;,
+    Helvetica, &quot;Apple Color Emoji&quot;, Arial, sans-serif, &quot;Segoe UI Emoji&quot;,
+    &quot;Segoe UI Symbol&quot;;
+  --font-mono:
+    ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;,
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --icon-size: 16px;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --corner-shape: round;
+  --radius: var(--border-radius-lg, 8px);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 17 17&#x27;%3E%3Cpath d=&#x27;M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z&#x27;/%3E%3C/svg%3E&quot;);
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+}
+
+:root[data-theme=&quot;light&quot;] {
+  color-scheme: light;
+}
+
+:root[data-theme=&quot;dark&quot;] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Keep the floating Page header&#x27;s clearance inside the scrolling document. */
+html[data-visualize-page-header] {
+  padding-block-start: var(--page-header-clearance);
+  scroll-padding-block-start: var(--page-header-clearance);
+}
+
+html[data-visualize-page-inline-inset] &gt; body {
+  padding-inline: var(--page-content-inline-inset);
+}
+
+html &gt; body {
+  /* Preserve MCP aliases for older inline renderers without creating :root cycles. */
+  --color-background-primary: var(
+    --background,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --color-text-primary: var(
+    --foreground,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --color-border-secondary: var(
+    --border,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+
+  margin: 0;
+  padding: var(--visualize-paint-gutter, 0px);
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-weight: var(--font-weight-normal);
+}
+
+.cursor-interaction {
+  cursor: var(--cursor-interaction, pointer);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+  text-underline-offset: 2px;
+  font-weight: inherit;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+.table {
+  font-family: var(--font-sans);
+}
+
+h1 {
+  font-size: calc(var(--font-size-base) * 1.5);
+  line-height: 1.3333333333;
+}
+
+h2 {
+  font-size: calc(var(--font-size-base) * 1.25);
+  line-height: 1.4;
+}
+h3 {
+  font-size: calc(var(--font-size-base) * 1.125);
+  line-height: 1.5555555556;
+}
+h4 {
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+}
+h5,
+h6 {
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+b,
+strong,
+th {
+  font-weight: 600;
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+pre,
+pre code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: calc(var(--font-size-base) * 0.875);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-family: var(--font-sans);
+}
+
+.table :is(th, td) {
+  padding-block: 10px;
+  padding-inline: 0 24px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+  border-bottom-color: color-mix(in srgb, var(--foreground) 5%, transparent);
+}
+.table :is(th, td):not(:last-child) {
+  padding-inline-end: calc(var(--font-size-base) * 1.5);
+}
+
+.table-responsive &gt; .table :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+.table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.table :is(caption, thead th) {
+  font-weight: 600;
+}
+
+.table thead :is(th, td) {
+  border-bottom-color: var(--border-strong, var(--input));
+  padding-block: calc(var(--font-size-base) / 2);
+  line-height: var(--font-size-base);
+}
+
+.table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+.table tbody :is(th, td) {
+  padding-block: calc(var(--font-size-base) * 0.625);
+}
+
+.table.table-sm :is(th, td) {
+  padding-block: 8px;
+}
+
+.table.table-sm :is(th, td):not(:last-child) {
+  padding-inline-end: 16px;
+}
+
+.table :is(.text-end, [align=&quot;right&quot;]) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(.text-center, [align=&quot;center&quot;]) {
+  text-align: center;
+}
+
+.table .text-nowrap {
+  white-space: nowrap;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: var(--corner-shape);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+.widget {
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner-shape);
+  box-shadow: 0 0 0 0.5px var(--border-strong, var(--border));
+  color: var(--foreground);
+  background: var(--background);
+}
+
+#widget &gt; :not(.card, .widget, .progress) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+[data-codex-dashboard-review-surface]:popover-open {
+  all: initial;
+  position: fixed;
+  inset: 0;
+  cursor: var(--codex-dashboard-review-cursor, crosshair);
+}
+
+/* Also hide previews opened by focus, or still closing as review starts. */
+[data-codex-dashboard-commenting]
+  :is([role=&quot;tooltip&quot;], [data-visualize-tooltip-root]) {
+  display: none !important;
+}
+
+@supports not (top: anchor(top)) {
+  [data-codex-dashboard-annotation-hover] {
+    outline: 2px dashed var(--blue) !important;
+    outline-offset: -2px;
+  }
+}
+
+[data-codex-dashboard-review-overlay]:popover-open,
+[data-codex-dashboard-note-marker] {
+  all: initial;
+}
+
+[data-dashboard-inspection=&quot;available&quot;]:not(:focus-visible) {
+  outline: none;
+}
+
+[data-dashboard-inspection=&quot;current&quot;],
+[data-codex-dashboard-review-overlay]:popover-open {
+  outline: 2px solid var(--blue);
+  outline-offset: min(
+    3px,
+    calc(var(--dashboard-gap, 16px) / 4),
+    calc(var(--visualize-paint-gutter, 5px) - 2px)
+  );
+}
+
+[data-codex-dashboard-review-overlay]:popover-open {
+  position: fixed;
+  position-anchor: auto;
+  left: anchor(left);
+  top: anchor(top);
+  width: anchor-size(width);
+  height: anchor-size(height);
+  position-visibility: anchors-visible;
+  pointer-events: none;
+  /* Annotation targets range from individual table cells to whole blocks. */
+  border-radius: min(var(--radius-2xl), 20%);
+  outline-style: dashed;
+}
+
+[data-codex-dashboard-note-marker] {
+  position: absolute;
+  cursor: var(--codex-dashboard-review-cursor, crosshair);
+  left: 100%;
+  top: 0;
+  transform: translate(-50%, -50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50% 50% 50% 3px;
+  background: var(--color-background-info-solid, var(--blue));
+  box-shadow:
+    0 0 0 1px white,
+    0 4px 8px -2px rgb(0 0 0 / 16%);
+}
+
+[data-codex-dashboard-note-marker]:enabled {
+  pointer-events: auto;
+}
+
+[data-codex-dashboard-note-marker]:enabled:is(:hover, :focus-visible) {
+  scale: 1.08;
+  transform-origin: bottom left;
+}
+
+[data-dashboard-direct-editing]
+  &gt; :is(experimental-dash-block, dash-block)::part(header) {
+  touch-action: auto;
+  user-select: auto;
+}
+
+/* Outside the dot, contrast against the canvas and mask passing gridlines. */
+.viz-point-label {
+  fill: currentColor;
+  stroke: var(--color-background-primary, var(--background));
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+/* Plot can use the dot&#x27;s outline color as the hover fill, hiding the dot. */
+.viz-scatter-trend &gt; g &gt; [data-plot-highlight=&quot;guide&quot;] + circle[data-plot-highlight=&quot;point&quot;]:last-child,
+.viz-scatter-trend:not(:focus-visible) &gt; g &gt; circle[data-plot-highlight=&quot;point&quot;]:only-child {
+  display: none;
+}
+
+.viz-scatter-trend:focus-visible &gt; g &gt; circle[data-plot-highlight=&quot;point&quot;]:only-child {
+  fill: none;
+  stroke: currentColor;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+  --tooltip-ink: var(--foreground);
+}
+
+/* Plot scopes --foreground to the chart. Use the host color for its tooltip. */
+.tooltip.viz-readout {
+  --tooltip-ink: var(--color-text-primary);
+}
+
+/* Outrank pinned Plot styles for appearance only. Plot owns placement and overflow. */
+.tooltip,
+body .tooltip.viz-readout {
+  border: 1px solid var(--border);
+  corner-shape: var(--corner-shape);
+  font-family: var(--font-sans);
+  padding: 5px 12px;
+  border-color: color-mix(
+    in oklab,
+    light-dark(var(--primary-foreground), var(--tooltip-ink)) 5%,
+    transparent
+  );
+  border-radius: var(--radius-2xl);
+  color: light-dark(var(--primary-foreground), var(--tooltip-ink));
+  background: light-dark(var(--tooltip-ink), var(--popover));
+  box-shadow: none;
+  letter-spacing: -0.15px;
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+body .tooltip.viz-readout &gt; strong:only-child {
+  font-weight: inherit;
+}
+
+/* Keep values legible on the inverted surface without dimming series swatches. */
+:root .tooltip.viz-readout &gt; span:has(&gt; b),
+:root .tooltip.viz-readout &gt; span:has(&gt; b) &gt; b,
+:root .tooltip.viz-readout .viz-tooltip-detail {
+  color: inherit;
+}
+
+body .tooltip.viz-readout[data-reading=&quot;single&quot;] &gt; span &gt; .viz-tooltip-label + b,
+body .tooltip.viz-readout :is(.viz-tooltip-label, .viz-tooltip-detail) {
+  opacity: 0.75;
+  font-weight: var(--font-weight-normal);
+}
+
+body .tooltip.viz-readout &gt; span &gt; i {
+  top: 0.5lh;
+  translate: 0 -50%;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+hr {
+  width: 100%;
+  height: 1px;
+  margin-block: 6px;
+  border: 0;
+  background: var(--border);
+}
+
+.nav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.progress {
+  display: flex;
+  height: 8px;
+  margin-block: calc((var(--line-height-normal, 1.5em) - 8px) / 2);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+}
+
+.progress-bar:only-child {
+  border-radius: var(--radius-full);
+}
+
+.progress-bar {
+  height: 100%;
+  flex-shrink: 0;
+  border: 0;
+  background: var(--viz-series-1);
+}
+
+.viz-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  color: color-mix(in srgb, var(--foreground) 40%, var(--muted-foreground));
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1;
+}
+
+small,
+.text-small {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls &gt; .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls &gt; .form-label &gt; :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.nav-link,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+/* Match inline alignment without overriding a containing flex or grid layout. */
+.btn,
+.nav-link,
+.form-control,
+.form-select,
+.form-range,
+.form-check {
+  vertical-align: middle;
+}
+
+.btn,
+.nav-link {
+  --btn-size: calc(12px + 2 * var(--control-spacing, 12px));
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: inherit;
+  font-family: var(--font-sans);
+  height: fit-content;
+  min-height: var(--btn-size);
+  padding-inline: var(--control-spacing, 12px);
+  border-color: transparent;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.btn {
+  border-color: var(--border);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+}
+
+/* Codex Button size=&quot;compact&quot;; appearance stays with the button variant. */
+.btn-sm {
+  --btn-size: 24px;
+  padding-inline: 8px;
+  font-size: calc(var(--font-size-base) * 12 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 12 / 16), 1px);
+  line-height: 16px;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover {
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-link:not(:disabled):not([aria-disabled=&quot;true&quot;]):hover {
+  background: color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+
+.btn-primary {
+  border-color: var(--border);
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: border-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: border-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--muted-foreground);
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-pills .nav-link {
+  min-width: 0;
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.nav-justified .nav-link {
+  flex: 1 1 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.nav-pills .nav-link.active {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+/* Shared preview chrome; product styles stay inside each variant. */
+.viz-dotted-background {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--foreground) 14%, transparent) 0.8px,
+    transparent 0.8px
+  );
+  background-position: center;
+  background-size: 16px 16px;
+}
+
+.viz-carousel {
+  position: relative;
+  min-width: 0;
+}
+
+.viz-carousel:has(&gt; .viz-carousel-controls) {
+  min-height: calc(60px + var(--viz-carousel-picker-height, 0px));
+  padding-bottom: 60px;
+}
+
+.viz-carousel &gt; [data-variant][hidden] {
+  display: none !important;
+}
+
+.viz-carousel &gt; [data-variant] {
+  isolation: isolate;
+}
+
+.viz-carousel-controls {
+  --viz-carousel-hover: light-dark(
+    color-mix(in srgb, var(--foreground) 5.4%, transparent),
+    color-mix(in srgb, var(--foreground) 7.8%, transparent)
+  );
+  position: absolute;
+  z-index: 2;
+  bottom: 8px;
+  left: 50%;
+  display: flex;
+  width: max-content;
+  /* Leave room for the host&#x27;s design-controls launcher at the trailing edge. */
+  max-width: calc(100% - 96px);
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans);
+  /* Match the settings dropdown chrome independently of the content font size. */
+  font-size: 13px;
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+  transform: translateX(-50%);
+  user-select: none;
+}
+
+/* Keep authored mockup button styles out of the shared carousel chrome. */
+.viz-carousel-controls button,
+.viz-carousel-picker &gt; summary {
+  display: flex !important;
+  height: auto !important;
+  min-height: 30px;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px;
+  padding: 0 6px !important;
+  -webkit-app-region: no-drag;
+  border: 0 !important;
+  border-radius: 14px !important;
+  color: inherit !important;
+  background: transparent !important;
+  font: inherit !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.viz-carousel-controls &gt; button,
+.viz-carousel-picker &gt; summary {
+  position: relative;
+  isolation: isolate;
+}
+
+.viz-carousel-controls &gt; button {
+  --icon-size: 16px;
+  width: 30px !important;
+  padding: 0 !important;
+}
+
+.viz-carousel-picker &gt; summary {
+  padding-inline: 12px !important;
+}
+
+.viz-carousel-controls .viz-carousel-caret {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin: 0;
+  color: inherit;
+  transform: rotate(180deg);
+}
+
+.viz-carousel-controls &gt; button &gt; svg,
+.viz-carousel-controls .viz-carousel-caret,
+.viz-carousel-count {
+  opacity: 0.5;
+}
+
+.viz-carousel-controls &gt; button::before,
+.viz-carousel-picker &gt; summary::before {
+  position: absolute;
+  z-index: -1;
+  inset: 3px;
+  border-radius: 12px;
+  content: &quot;&quot;;
+  pointer-events: none;
+}
+
+.viz-carousel-controls &gt; button:hover::before,
+.viz-carousel-picker &gt; summary:hover::before {
+  background: var(--viz-carousel-hover);
+}
+
+.viz-carousel-controls &gt; button,
+.viz-carousel-controls [data-lucide],
+.viz-carousel-controls .lucide {
+  flex-shrink: 0;
+}
+
+.viz-carousel-picker {
+  min-width: 0;
+}
+
+.viz-carousel-picker &gt; summary {
+  min-width: 0;
+  list-style: none;
+}
+
+.viz-carousel-picker &gt; summary::-webkit-details-marker {
+  display: none;
+}
+
+.viz-carousel-count {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.viz-carousel-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viz-carousel-options {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  left: 0;
+  display: flex;
+  max-height: 240px;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+  box-shadow: 0 4px 12px light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 25%));
+}
+
+.viz-carousel-options &gt; button {
+  border-radius: max(0px, calc(var(--radius-lg) - 5px)) !important;
+  width: 100% !important;
+  min-height: 28px;
+  justify-content: flex-start !important;
+  padding: 4px 8px !important;
+  font-size: var(--font-size-small) !important;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.viz-carousel-options &gt; [aria-current=&quot;true&quot;],
+.viz-carousel-options &gt; button:hover {
+  background: var(--viz-carousel-hover) !important;
+}
+
+.btn:disabled,
+.nav-link:disabled,
+.nav-link[aria-disabled=&quot;true&quot;] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding-inline: calc(4px + var(--control-spacing, 12px) / 2);
+  border-color: var(--input);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--popover) 96%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.4285714286;
+}
+.form-control:is(
+  [type=&quot;file&quot;],
+  [type=&quot;date&quot;],
+  [type=&quot;datetime-local&quot;],
+  [type=&quot;month&quot;],
+  [type=&quot;week&quot;],
+  [type=&quot;color&quot;]
+) {
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  line-height: 18px;
+}
+.form-control:is(
+  [type=&quot;date&quot;],
+  [type=&quot;datetime-local&quot;],
+  [type=&quot;month&quot;],
+  [type=&quot;week&quot;]
+) {
+  padding-inline: var(--control-spacing, 12px);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type=&quot;file&quot;] {
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+  padding: 0;
+}
+
+.form-control[type=&quot;file&quot;]::file-selector-button {
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+  min-height: calc(10px + 2 * var(--control-spacing, 12px));
+  padding-inline: var(--control-spacing, 12px);
+  margin-inline-end: var(--control-spacing, 12px);
+}
+
+.form-control[type=&quot;file&quot;]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type=&quot;color&quot;] {
+  width: 40px;
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: var(--corner-shape);
+}
+
+textarea.form-control {
+  height: auto;
+  resize: vertical;
+  min-height: 96px;
+  padding: 8px 10px;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: none;
+}
+.form-control:disabled {
+  color: var(--muted-foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  opacity: 1;
+}
+.form-control[aria-invalid=&quot;true&quot;] {
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--red) 20%, transparent);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: fit-content;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  margin: 0;
+  /* The secondary icon role is 14px at compact density and 16px at web density. */
+  --icon-size: calc(10px + var(--control-spacing, 12px) / 2);
+  /* Settings dropdowns retain a 12px inset and a 4px text-to-chevron gap. */
+  padding: 0 calc(16px + var(--icon-size)) 0 12px;
+  outline: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(
+      45deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    ),
+    linear-gradient(
+      135deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    );
+  background-position:
+    calc(100% - 12px - var(--icon-size) / 2) 50%,
+    calc(100% - 12px - var(--icon-size) * 0.18) 50%;
+  background-repeat: no-repeat;
+  background-size: calc(var(--icon-size) * 0.32) calc(var(--icon-size) * 0.32);
+  cursor: var(--cursor-interaction, default);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.form-select :is(option, optgroup) {
+  color: var(--popover-foreground);
+  background-color: var(--popover);
+}
+
+.form-select :is(option, optgroup):disabled {
+  color: var(--muted-foreground);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.form-select:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+.form-select:disabled {
+  opacity: 0.4;
+}
+
+.form-check {
+  display: flex;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+  corner-shape: round;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  width: calc(10px + var(--control-spacing, 12px) / 2);
+  height: calc(10px + var(--control-spacing, 12px) / 2);
+  border-color: var(--border-strong, var(--input));
+  border-radius: calc(var(--radius-sm) / 2);
+  background-color: transparent;
+  color: var(--foreground);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:is(:checked, :indeterminate) {
+  border-color: var(--border-strong, var(--input));
+  background-color: color-mix(in srgb, var(--popover) 96%, transparent);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: &quot;&quot;;
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+  background-color: var(--foreground);
+}
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:indeterminate::before {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 65%;
+  height: 6.65%;
+  margin: auto;
+  border-radius: var(--radius-full);
+  background: var(--foreground);
+  mask: none;
+  content: &quot;&quot;;
+}
+
+.form-check-input[type=&quot;radio&quot;] {
+  border-radius: var(--radius-full);
+  width: 16px;
+  height: 16px;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--input);
+}
+
+.form-check-input[type=&quot;radio&quot;]:checked {
+  border: 0;
+  background: radial-gradient(
+    circle,
+    var(--primary-foreground) 0 3px,
+    var(--foreground) 3px
+  );
+  box-shadow: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;]:focus-visible {
+  border-color: var(--ring);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+.form-check:not(.form-switch) .form-check-input[type=&quot;radio&quot;]:disabled,
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;radio&quot;]:disabled
+  + .form-check-label {
+  opacity: 0.5;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  content: &quot;&quot;;
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+  border-color: #fff;
+  background: #fff;
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--blue);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+  outline: none;
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  accent-color: var(--primary);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  outline: none;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: transparent;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  margin-top: -9px;
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Outline the native track and thumb, preserving the larger input hit area. */
+.form-range:focus-visible::-webkit-slider-runnable-track {
+  outline: 2px auto Highlight;
+  outline-color: -webkit-focus-ring-color;
+}
+
+.form-range::-moz-range-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
+}
+
+.form-range:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+  [aria-pressed=&quot;true&quot;],
+  [aria-selected=&quot;true&quot;],
+  .is-selected
+) {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--blue);
+}
+
+.btn.viz-tile:is([aria-pressed=&quot;true&quot;], [aria-selected=&quot;true&quot;], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible {
+  outline-offset: 2px;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.viz-carousel-controls :is(button, summary):focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px !important;
+}
+
+/* Web recipes are the default, including on renderers without inline style queries. */
+@supports (border-radius: if(style(--corner-shape: round): 1px; else: 2px)) {
+  /* Match the host&#x27;s proportional text-sm scale at every text preference. */
+  .tooltip,
+  body .tooltip.viz-readout,
+  .viz-badge,
+  .btn,
+  .nav-link,
+  .form-control,
+  .form-select {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 14 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 13 / 14), 1px)
+    );
+  }
+
+  .btn-sm {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 12 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 12 / 14), 1px)
+    );
+  }
+
+  .btn,
+  .nav-link,
+  .form-select {
+    border-radius: if(
+      style(--corner-shape: round): var(--radius-full); else: var(--radius-lg)
+    );
+  }
+
+  .form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+    border-radius: if(
+      style(--corner-shape: round): calc(var(--radius-sm) / 2);
+        else: calc(var(--radius-lg) * 0.4)
+    );
+  }
+
+  .tooltip,
+  body .tooltip.viz-readout {
+    font-weight: if(
+      style(--corner-shape: round): 600; else: var(--font-weight-normal)
+    );
+  }
+}
+
+@media (pointer: coarse) {
+  .viz-carousel:has(&gt; .viz-carousel-controls) {
+    min-height: calc(76px + var(--viz-carousel-picker-height, 0px));
+    padding-bottom: 76px;
+  }
+
+  .btn,
+  .nav-link,
+  .viz-carousel-controls button,
+  .viz-carousel-picker &gt; summary,
+  .form-control,
+  .form-select {
+    --btn-size: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Keep small-screen WebKit from zooming when a text field receives focus. */
+  .form-control,
+  .form-select {
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+  .form-control:is(
+    [type=&quot;file&quot;],
+    [type=&quot;date&quot;],
+    [type=&quot;datetime-local&quot;],
+    [type=&quot;month&quot;],
+    [type=&quot;week&quot;],
+    [type=&quot;time&quot;],
+    [type=&quot;color&quot;]
+  ) {
+    height: 44px;
+    min-height: 44px;
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+
+  .form-control[type=&quot;file&quot;]::file-selector-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .form-control-color[type=&quot;color&quot;] {
+    width: 44px;
+    height: 44px;
+  }
+
+  .form-control:is(
+    [type=&quot;date&quot;],
+    [type=&quot;datetime-local&quot;],
+    [type=&quot;month&quot;],
+    [type=&quot;time&quot;],
+    [type=&quot;week&quot;]
+  ) {
+    min-width: 0;
+    max-width: 100%;
+    padding-block: 8px;
+  }
+
+  .form-check {
+    min-height: 44px;
+    padding-inline: 15px;
+  }
+
+  .form-check-input {
+    position: relative;
+  }
+
+  .form-check-input::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    content: &quot;&quot;;
+    transform: translate(-50%, -50%);
+  }
+
+  .form-check-label {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .form-range {
+    height: 44px;
+    touch-action: pan-y;
+  }
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+svg:where([viewBox], :not([height$=&quot;%&quot;])) {
+  height: auto;
+}
+
+#widget &gt; svg {
+  width: 100%;
+}
+
+/* Model-authored chart rules can otherwise stretch icons after these styles load. */
+svg.lucide {
+  display: block;
+  width: var(--icon-size) !important;
+  height: var(--icon-size) !important;
+  flex: none;
+  margin: 0 !important;
+  stroke-width: 1.6;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html:where([data-visualize-live]) &gt; body {
+  line-height: var(--font-line-height-base);
+}
+
+:where(html[data-visualize-live]) table,
+:where(html[data-visualize-live]) .table {
+  font: inherit;
+}
+
+:where(html[data-visualize-live]) small,
+:where(html[data-visualize-live]) .text-small {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+:where(html[data-visualize-live]) .table thead :is(th, td) {
+  line-height: inherit;
+}
+
+html&gt;body{padding:0}&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;script type=&quot;application/json&quot; id=&quot;codex-visualization-widget-state&quot;&gt;__CODEX_VISUALIZATION_WIDGET_STATE__&lt;/script&gt;
+&lt;script&gt;(() =&gt; {
+  const root = document.documentElement;
+  const mediaQuery = globalThis.matchMedia(&quot;(prefers-color-scheme: dark)&quot;);
+  const apply = Reflect.apply;
+  const isArray = Array.isArray;
+  const hasOwn = Object.hasOwn;
+  const parentWindow = globalThis.parent;
+  const stringify = JSON.stringify;
+  const parse = JSON.parse;
+  const encode = TextEncoder.prototype.encode.bind(new TextEncoder());
+  const initialStateElement = document.getElementById(
+    &quot;codex-visualization-widget-state&quot;,
+  );
+  const initialGlobals = parse(initialStateElement?.textContent ?? &quot;{}&quot;);
+  initialStateElement?.remove();
+  /** @type {Record&lt;string, unknown&gt; | null} */
+  let state = initialGlobals.widgetState ?? null;
+  const statePersistence = initialGlobals.statePersistence ?? &quot;none&quot;;
+  let nextStateRequestId = 0;
+  /** @type {Map&lt;number, { resolve: () =&gt; void; reject: (error: Error) =&gt; void; timeout: ReturnType&lt;typeof globalThis.setTimeout&gt;; serializedState: string }&gt;} */
+  const pendingStateWrites = new Map();
+  const persistenceError = () =&gt;
+    Object.assign(
+      new Error(&quot;The host could not persist the widget state update&quot;),
+      {
+        code: -32000,
+        data: { code: &quot;widget_state_persistence_failed&quot;, retryable: false },
+      },
+    );
+  /**
+   * @param {object} prototype
+   * @param {string} property
+   */
+  const getPrototypeGetter = (prototype, property) =&gt; {
+    // oxlint-disable-next-line typescript/unbound-method -- invoked through captured Reflect.apply
+    const getter = Object.getOwnPropertyDescriptor(prototype, property)?.get;
+    if (getter == null) {
+      throw new Error(`Missing ${property} getter`);
+    }
+    return getter;
+  };
+  const getMessageData = getPrototypeGetter(MessageEvent.prototype, &quot;data&quot;);
+  const getMessagePorts = getPrototypeGetter(MessageEvent.prototype, &quot;ports&quot;);
+  const getMessageSource = getPrototypeGetter(MessageEvent.prototype, &quot;source&quot;);
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const addHostMessageListener = MessagePort.prototype.addEventListener;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const postHostMessage = MessagePort.prototype.postMessage;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const startHostPort = MessagePort.prototype.start;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const stopMessagePropagation = Event.prototype.stopImmediatePropagation;
+  /** @type {MessagePort | null} */
+  let hostPort = null;
+  const postToHost = (type, payload) =&gt; {
+    if (hostPort != null) {
+      apply(postHostMessage, hostPort, [{ type, ...payload }]);
+    }
+  };
+  // The preview shell owns image writes. Match the Page host&#x27;s one trusted
+  // menu click, then pass only that PNG over a single-use reply port. Capture
+  // the browser methods before the authored fragment can replace them.
+  if (initialGlobals.copyCapability) {
+    // oxlint-disable-next-line typescript/unbound-method -- called with captured Reflect.apply
+    const path = Event.prototype.composedPath;
+    // oxlint-disable-next-line typescript/unbound-method -- called with captured Reflect.apply
+    const matches = Element.prototype.matches;
+    const label = getPrototypeGetter(Node.prototype, &quot;textContent&quot;);
+    const phase = getPrototypeGetter(Event.prototype, &quot;eventPhase&quot;);
+    const now = performance.now.bind(performance);
+    const send = parentWindow.postMessage.bind(parentWindow);
+    const Channel = MessageChannel;
+    let click;
+    globalThis.addEventListener(
+      &quot;click&quot;,
+      (event) =&gt; {
+        if (!event.isTrusted) return;
+        click = undefined;
+        const nodes = apply(path, event, []);
+        for (let i = 0; i &lt; nodes.length; i++) {
+          const node = nodes[i];
+          if (
+            node instanceof Element &amp;&amp;
+            apply(matches, node, [
+              &#x27;[role=&quot;menu&quot;]:popover-open &gt; button[role=&quot;menuitem&quot;][data-dashboard-action=&quot;copyImage&quot;]:enabled:not([aria-disabled=&quot;true&quot;])&#x27;,
+            ]) &amp;&amp;
+            apply(label, node, []) === &quot;Copy as image&quot;
+          ) {
+            click = { event, used: false, expires: now() + 5000 };
+            return;
+          }
+        }
+      },
+      true,
+    );
+    globalThis.addEventListener(
+      &quot;visualization-copy-image&quot;,
+      (event) =&gt; {
+        const current = click;
+        if (
+          !current ||
+          current.used ||
+          !current.event.isTrusted ||
+          !apply(phase, current.event, [])
+        )
+          return;
+        current.used = true;
+        const { port1, port2 } = new Channel();
+        const receipt = new Promise((resolve, reject) =&gt; {
+          const timer = globalThis.setTimeout(() =&gt; {
+            port1.close();
+            resolve(false);
+          }, 5500);
+          port1.onmessage = ({ data }) =&gt; {
+            globalThis.clearTimeout(timer);
+            port1.close();
+            if (data !== true &amp;&amp; current !== click)
+              reject(new Error(&quot;Copy superseded&quot;));
+            else resolve(data === true ? undefined : false);
+          };
+        });
+        // In WebKit only a window message sent during the click, before PNG
+        // encoding or a MessagePort hop, carries the browser&#x27;s user gesture.
+        send(
+          {
+            type: &quot;dashboard-copy-image&quot;,
+            capability: initialGlobals.copyCapability,
+          },
+          &quot;*&quot;,
+          [port2],
+        );
+        event.detail.respondWith(receipt);
+        Promise.resolve(event.detail.png).then(
+          (png) =&gt;
+            port1.postMessage(
+              current === click &amp;&amp; now() &lt;= current.expires ? png : null,
+            ),
+          () =&gt; port1.postMessage(null),
+        );
+      },
+      true,
+    );
+  }
+  const openExternal = ({ href }) =&gt; {
+    if (globalThis.navigator.userActivation?.isActive === true) {
+      postToHost(&quot;open-external&quot;, { href });
+    }
+  };
+  const sendFollowUpMessage = ({ context, prompt, title }) =&gt; {
+    if (globalThis.navigator.userActivation?.isActive === true) {
+      postToHost(&quot;follow-up&quot;, { context, prompt, title });
+    }
+    return Promise.resolve();
+  };
+  /**
+   * @param {Record&lt;string, unknown&gt; | ((previous: Record&lt;string, unknown&gt; | null) =&gt; Record&lt;string, unknown&gt;)} next
+   * @returns {Promise&lt;void&gt;}
+   */
+  const setWidgetState = async (next) =&gt; {
+    const nextState = typeof next === &quot;function&quot; ? next(state) : next;
+    if (
+      nextState == null ||
+      typeof nextState !== &quot;object&quot; ||
+      isArray(nextState)
+    ) {
+      throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+    }
+    const inputState = stringify(
+      nextState,
+      (_key, /** @type {unknown} */ value) =&gt; {
+        if (
+          typeof value === &quot;undefined&quot; ||
+          typeof value === &quot;function&quot; ||
+          typeof value === &quot;symbol&quot; ||
+          (typeof value === &quot;number&quot; &amp;&amp; !Number.isFinite(value))
+        ) {
+          throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+        }
+        return value;
+      },
+    );
+    const parsedState = parse(inputState);
+    if (
+      parsedState == null ||
+      typeof parsedState !== &quot;object&quot; ||
+      isArray(parsedState)
+    ) {
+      throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+    }
+    const storedState = {
+      modelContent: null,
+      privateContent: null,
+      ...parsedState,
+    };
+    const serializedState = stringify(storedState);
+    if (encode(serializedState).length &gt; 16 * 1024) {
+      throw new TypeError(
+        &quot;Widget state must be a JSON object of at most 16 KiB&quot;,
+      );
+    }
+    if (
+      hasOwn(storedState, &quot;imageIds&quot;) &amp;&amp;
+      (!isArray(storedState.imageIds) ||
+        storedState.imageIds.some(
+          (/** @type {unknown} */ id) =&gt; typeof id !== &quot;string&quot;,
+        ))
+    ) {
+      throw new TypeError(&quot;Widget state imageIds must be an array of strings&quot;);
+    }
+    if (storedState.imageIds?.length &gt; 0) {
+      throw Object.assign(
+        new TypeError(&quot;Visualization state does not support image attachments&quot;),
+        { code: -32602, data: { code: &quot;images_unsupported&quot; } },
+      );
+    }
+    state = storedState;
+    globalThis.openai.widgetState = state;
+    globalThis.dispatchEvent(
+      new CustomEvent(&quot;openai:set_globals&quot;, {
+        detail: { globals: { widgetState: state } },
+      }),
+    );
+    if (statePersistence === &quot;none&quot;) {
+      throw persistenceError();
+    }
+    const id = ++nextStateRequestId;
+    return new Promise((resolve, reject) =&gt; {
+      const timeout = globalThis.setTimeout(() =&gt; {
+        pendingStateWrites.delete(id);
+        reject(persistenceError());
+      }, 30_000);
+      pendingStateWrites.set(id, { resolve, reject, timeout, serializedState });
+      postToHost(&quot;widget-state-write&quot;, { id, state: serializedState });
+    });
+  };
+  const bindingElement = document.getElementById(&quot;codex-visualization-bindings&quot;);
+  const mockElement = document.getElementById(&quot;codex-connector-mocks&quot;);
+  const fileElement = document.getElementById(&quot;codex-preview-files&quot;);
+  const connectorGlobals = {};
+  if (bindingElement != null || mockElement != null || fileElement != null) {
+    const bindings = parse(bindingElement?.textContent ?? &quot;{}&quot;);
+    bindingElement?.remove();
+    const values = new Map();
+    for (const [name, binding] of Object.entries(bindings)) {
+      if (binding.type === &quot;json&quot;) values.set(name, structuredClone(binding.value));
+    }
+    const pending = [bindings];
+    while (pending.length) {
+      const object = pending.pop();
+      Object.freeze(object);
+      for (const child of Object.values(object)) {
+        if (child !== null &amp;&amp; typeof child === &quot;object&quot;) pending.push(child);
+      }
+    }
+    const updates = [];
+    if (mockElement != null) {
+      const mocks = Object.entries(parse(mockElement.textContent));
+      mockElement.remove();
+      for (const [name, value] of mocks) {
+        values.set(name, value);
+        updates.push({ name, revision: 1, state: &quot;ready&quot;, value: { type: &quot;json&quot;, value } });
+      }
+    }
+    if (fileElement != null) {
+      const files = parse(fileElement.textContent);
+      fileElement.remove();
+      const blobs = new Map();
+      const urls = [];
+      for (const [name, binding] of Object.entries(bindings)) {
+        if (binding.type !== &quot;file&quot; || !hasOwn(files, binding.path)) continue;
+        const file = files[binding.path];
+        let blob = blobs.get(binding.path);
+        if (blob == null) {
+          const bytes = Uint8Array.fromBase64?.(file.base64) ??
+            Uint8Array.from(atob(file.base64), (char) =&gt; char.charCodeAt(0));
+          blob = new Blob([bytes], { type: file.mimeType });
+          blobs.set(binding.path, blob);
+        }
+        const url = URL.createObjectURL(blob);
+        urls.push(url);
+        values.set(name, { name: file.name, blob, url });
+        updates.push({ name, revision: 1, state: &quot;ready&quot;, value: { type: &quot;file&quot;, ...file } });
+      }
+      globalThis.addEventListener(&quot;pagehide&quot;, (event) =&gt; {
+        // A persisted pagehide can restore this same document and its subscriptions.
+        if (event.persisted) return;
+        for (const url of urls) URL.revokeObjectURL(url);
+        urls.length = 0;
+      });
+    }
+    if (mockElement != null || fileElement != null) connectorGlobals.visualizationData = { updates };
+    connectorGlobals.visualization = {
+      get bindings() {
+        return bindings;
+      },
+      /** @param {string} name @param {(value: unknown) =&gt; void} callback */
+      onData(name, callback) {
+        if (typeof callback !== &quot;function&quot;) {
+          throw new TypeError(&quot;onData requires a callback&quot;);
+        }
+        try {
+          callback(values.get(name));
+        } catch (error) {
+          // oxlint-disable-next-line no-console -- Keep authored callback failures local.
+          console.error(&quot;Live visualization data callback failed&quot;, error);
+        }
+        // A static preview delivers the current value once per subscription.
+        return () =&gt; {};
+      },
+    };
+  }
+  const syncTheme = () =&gt; {
+    const theme = mediaQuery.matches ? &quot;dark&quot; : &quot;light&quot;;
+    root.dataset.theme = theme;
+    globalThis.openai = {
+      ...globalThis.openai,
+      ...connectorGlobals,
+      openExternal,
+      sendFollowUpMessage,
+      setWidgetState,
+      theme,
+      visualizationStyleVariables: {},
+      visualizationTheme: theme,
+      widgetState: state,
+      statePersistence,
+      stateModelContext: &quot;none&quot;,
+    };
+    globalThis.dispatchEvent(
+      new CustomEvent(&quot;openai:set_globals&quot;, {
+        detail: { globals: globalThis.openai },
+      }),
+    );
+  };
+  const sendHeight = () =&gt; {
+    postToHost(&quot;height&quot;, {
+      height: Math.ceil(
+        Math.max(
+          document.body.scrollHeight,
+          document.body.getBoundingClientRect().height,
+        ),
+      ),
+    });
+  };
+
+  globalThis.addEventListener(
+    &quot;message&quot;,
+    (event) =&gt; {
+      const data = apply(getMessageData, event, []);
+      const ports = apply(getMessagePorts, event, []);
+      const source = apply(getMessageSource, event, []);
+      if (
+        hostPort != null ||
+        source !== parentWindow ||
+        typeof data !== &quot;object&quot; ||
+        data?.type !== &quot;codex-visualization-initialize&quot; ||
+        !isArray(ports) ||
+        ports.length !== 1
+      ) {
+        return;
+      }
+      apply(stopMessagePropagation, event, []);
+      const nextHostPort = ports[0];
+      try {
+        apply(addHostMessageListener, nextHostPort, [
+          &quot;message&quot;,
+          (event) =&gt; {
+            const data = apply(getMessageData, event, []);
+            if (typeof data === &quot;object&quot; &amp;&amp; data?.type === &quot;measure&quot;) {
+              sendHeight();
+            } else if (
+              typeof data === &quot;object&quot; &amp;&amp;
+              data?.type === &quot;widget-state-result&quot;
+            ) {
+              /** @type {unknown} */
+              const id = data.id;
+              if (typeof id !== &quot;number&quot;) {
+                return;
+              }
+              const pending = pendingStateWrites.get(id);
+              if (pending != null) {
+                pendingStateWrites.delete(id);
+                globalThis.clearTimeout(pending.timeout);
+                if (data.ok === true) {
+                  pending.resolve();
+                } else {
+                  pending.reject(persistenceError());
+                }
+              }
+            }
+          },
+        ]);
+        apply(startHostPort, nextHostPort, []);
+      } catch {
+        return;
+      }
+      hostPort = nextHostPort;
+      for (const [id, { serializedState }] of pendingStateWrites) {
+        postToHost(&quot;widget-state-write&quot;, { id, state: serializedState });
+      }
+      sendHeight();
+    },
+    { capture: true },
+  );
+  document.currentScript?.remove();
+  mediaQuery.addEventListener(&quot;change&quot;, syncTheme);
+  globalThis.addEventListener(&quot;click&quot;, (event) =&gt; {
+    if (event.defaultPrevented) {
+      return;
+    }
+    let element = null;
+    if (event.target instanceof globalThis.Element) {
+      element = event.target;
+    } else if (event.target instanceof globalThis.Node) {
+      element = event.target.parentElement;
+    }
+    const link = element?.closest(&quot;a[href]&quot;);
+    const href = link?.getAttribute(&quot;href&quot;);
+    if (href == null) {
+      return;
+    }
+    if (href.startsWith(&quot;#&quot;)) {
+      let id;
+      try {
+        id = decodeURIComponent(href.slice(1));
+      } catch {
+        return;
+      }
+      const target = id.length === 0 ? root : document.getElementById(id);
+      if (
+        target == null ||
+        globalThis.navigator.userActivation?.isActive !== true
+      ) {
+        return;
+      }
+      event.preventDefault();
+      postToHost(&quot;scroll-to&quot;, {
+        top: target.getBoundingClientRect().top + globalThis.scrollY,
+      });
+      return;
+    }
+    event.preventDefault();
+    openExternal({ href });
+  });
+  new ResizeObserver(sendHeight).observe(document.body);
+  syncTheme();
+})();
+&lt;/script&gt;
+&lt;script type=&quot;application/json&quot; id=&quot;overdue-data&quot;&gt;[{&quot;id&quot;: 1, &quot;name&quot;: &quot;2025年“6G重大科技攻关任务”专项奖励&quot;, &quot;dept&quot;: &quot;信息技术产业局&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-01-30&quot;, &quot;end&quot;: &quot;2026-03-31 23:59:59&quot;, &quot;node&quot;: &quot;专家评审&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 171, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 2, &quot;name&quot;: &quot;2025年度未来能源关键技术创新研发支持（提前批）&quot;, &quot;dept&quot;: &quot;高端汽车和新能源产业局&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-03-26&quot;, &quot;end&quot;: &quot;2026-04-09 23:59:59&quot;, &quot;node&quot;: &quot;专家评审&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 165, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 4, &quot;name&quot;: &quot;2026年外贸贡献奖励&quot;, &quot;dept&quot;: &quot;商务金融局&quot;, &quot;type&quot;: &quot;标准事项&quot;, &quot;start&quot;: &quot;2026-04-10&quot;, &quot;end&quot;: &quot;2026-04-30 23:59:59&quot;, &quot;node&quot;: &quot;资金拨付&quot;, &quot;limit&quot;: 30, &quot;elapsed&quot;: 150, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 5, &quot;name&quot;: &quot;2025年“6G重大科技攻关任务”专项奖励（第二批）&quot;, &quot;dept&quot;: &quot;信息技术产业局&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-05-07&quot;, &quot;end&quot;: &quot;2026-05-29 23:59:59&quot;, &quot;node&quot;: &quot;初审二审&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 131, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 6, &quot;name&quot;: &quot;2026年信息技术应用创新领域重大专项配套奖励（第一批）&quot;, &quot;dept&quot;: &quot;信息技术产业局&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-05-29&quot;, &quot;end&quot;: &quot;2026-06-17 23:59:59&quot;, &quot;node&quot;: &quot;专家评审&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 118, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 7, &quot;name&quot;: &quot;2026年“XR应用示范项目”专项奖励&quot;, &quot;dept&quot;: &quot;信息技术产业局&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-05-29&quot;, &quot;end&quot;: &quot;2026-07-10 23:59:59&quot;, &quot;node&quot;: &quot;专家评审&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 102, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 8, &quot;name&quot;: &quot;2026年经开区“雁阵计划”企业认定及支持&quot;, &quot;dept&quot;: &quot;信息技术产业局&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-06-01&quot;, &quot;end&quot;: &quot;2026-06-22 23:59:59&quot;, &quot;node&quot;: &quot;专家评审&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 116, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 9, &quot;name&quot;: &quot;2026年数据流通基础设施运营补贴&quot;, &quot;dept&quot;: &quot;市双智办&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-06-04&quot;, &quot;end&quot;: &quot;2026-07-29 23:59:59&quot;, &quot;node&quot;: &quot;资金拨付&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 89, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 10, &quot;name&quot;: &quot;2026年“6G平台支持”专项奖励（第二批）&quot;, &quot;dept&quot;: &quot;信息技术产业局&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-06-09&quot;, &quot;end&quot;: &quot;2026-07-06 23:59:59&quot;, &quot;node&quot;: &quot;专家评审&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 106, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 11, &quot;name&quot;: &quot;2025年度创新药品研发奖励&quot;, &quot;dept&quot;: &quot;生物技术和大健康产业局&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-06-24&quot;, &quot;end&quot;: &quot;2026-07-17 23:59:59&quot;, &quot;node&quot;: &quot;资金拨付&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 97, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 12, &quot;name&quot;: &quot;2026年人才年金专项补贴&quot;, &quot;dept&quot;: &quot;社会事业局&quot;, &quot;type&quot;: &quot;标准事项&quot;, &quot;start&quot;: &quot;2026-07-01&quot;, &quot;end&quot;: &quot;2026-09-30 23:59:59&quot;, &quot;node&quot;: &quot;资金拨付&quot;, &quot;limit&quot;: 30, &quot;elapsed&quot;: 44, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 13, &quot;name&quot;: &quot;2026年数据领域核心技术攻关补贴&quot;, &quot;dept&quot;: &quot;市双智办&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-07-06&quot;, &quot;end&quot;: &quot;2026-08-14 23:59:59&quot;, &quot;node&quot;: &quot;资金拨付&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 77, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 14, &quot;name&quot;: &quot;2026年升级建设“品牌亦庄”工厂店支持&quot;, &quot;dept&quot;: &quot;商务金融局&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-07-07&quot;, &quot;end&quot;: &quot;2026-08-17 23:59:59&quot;, &quot;node&quot;: &quot;资金拨付&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 76, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 15, &quot;name&quot;: &quot;2026年智能网联汽车标准研制升级奖励&quot;, &quot;dept&quot;: &quot;市双智办&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-07-16&quot;, &quot;end&quot;: &quot;2026-08-17 23:59:59&quot;, &quot;node&quot;: &quot;项目公示&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 76, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 16, &quot;name&quot;: &quot;2026年智能网联汽车数据应用与流通交易奖励&quot;, &quot;dept&quot;: &quot;市双智办&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-07-16&quot;, &quot;end&quot;: &quot;2026-08-17 23:59:59&quot;, &quot;node&quot;: &quot;项目公示&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 76, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 17, &quot;name&quot;: &quot;2026年智能网联汽车公共服务领域示范应用奖励&quot;, &quot;dept&quot;: &quot;市双智办&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-07-16&quot;, &quot;end&quot;: &quot;2026-08-17 23:59:59&quot;, &quot;node&quot;: &quot;项目公示&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 76, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 18, &quot;name&quot;: &quot;2026年智能网联汽车创新平台建设奖励&quot;, &quot;dept&quot;: &quot;市双智办&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-07-16&quot;, &quot;end&quot;: &quot;2026-08-17 23:59:59&quot;, &quot;node&quot;: &quot;项目公示&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 76, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 19, &quot;name&quot;: &quot;2025年“国高新”企业获批奖励（区外申请认定）&quot;, &quot;dept&quot;: &quot;科技和产业促进局&quot;, &quot;type&quot;: &quot;标准事项&quot;, &quot;start&quot;: &quot;2026-07-30&quot;, &quot;end&quot;: &quot;2026-09-23 23:59:59&quot;, &quot;node&quot;: &quot;实质审核二审&quot;, &quot;limit&quot;: 30, &quot;elapsed&quot;: 48, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 20, &quot;name&quot;: &quot;2026年“5G-A典型应用案例”专项奖励&quot;, &quot;dept&quot;: &quot;信息技术产业局&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-07-31&quot;, &quot;end&quot;: &quot;2026-08-31 23:59:59&quot;, &quot;node&quot;: &quot;专家评审&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 66, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 21, &quot;name&quot;: &quot;2026年人工智能行业大模型应用落地支持&quot;, &quot;dept&quot;: &quot;信息技术产业局&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-07-31&quot;, &quot;end&quot;: &quot;2026-08-19 23:59:59&quot;, &quot;node&quot;: &quot;专家评审&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 74, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 22, &quot;name&quot;: &quot;2026年外籍人才子女学费补贴&quot;, &quot;dept&quot;: &quot;社会事业局&quot;, &quot;type&quot;: &quot;标准事项&quot;, &quot;start&quot;: &quot;2026-08-03&quot;, &quot;end&quot;: &quot;2026-09-30 23:59:59&quot;, &quot;node&quot;: &quot;资金拨付&quot;, &quot;limit&quot;: 30, &quot;elapsed&quot;: 44, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 23, &quot;name&quot;: &quot;2025年度动物药发展奖励&quot;, &quot;dept&quot;: &quot;生物技术和大健康产业局&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-08-04&quot;, &quot;end&quot;: &quot;2026-08-24 23:59:59&quot;, &quot;node&quot;: &quot;实质审核&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 71, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 24, &quot;name&quot;: &quot;2025年度医药健康企业融资租赁补贴&quot;, &quot;dept&quot;: &quot;生物技术和大健康产业局&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-08-04&quot;, &quot;end&quot;: &quot;2026-08-24 23:59:59&quot;, &quot;node&quot;: &quot;专家评审&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 71, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 25, &quot;name&quot;: &quot;2026年分布式光伏发电奖励&quot;, &quot;dept&quot;: &quot;经济发展局&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-08-11&quot;, &quot;end&quot;: &quot;2026-09-15 23:59:59&quot;, &quot;node&quot;: &quot;项目公示&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 55, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 26, &quot;name&quot;: &quot;2026年新能源供热奖励&quot;, &quot;dept&quot;: &quot;经济发展局&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-08-11&quot;, &quot;end&quot;: &quot;2026-09-15 23:59:59&quot;, &quot;node&quot;: &quot;项目公示&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 55, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 27, &quot;name&quot;: &quot;2026年绿电交易奖励&quot;, &quot;dept&quot;: &quot;经济发展局&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-08-11&quot;, &quot;end&quot;: &quot;2026-09-15 23:59:59&quot;, &quot;node&quot;: &quot;项目公示&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 55, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 28, &quot;name&quot;: &quot;2026年碳中和认证奖励&quot;, &quot;dept&quot;: &quot;经济发展局&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-08-11&quot;, &quot;end&quot;: &quot;2026-09-15 23:59:59&quot;, &quot;node&quot;: &quot;项目公示&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 55, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 29, &quot;name&quot;: &quot;2026年中小企业空间载体支持&quot;, &quot;dept&quot;: &quot;科技和产业促进局&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-08-14&quot;, &quot;end&quot;: &quot;2026-09-04 23:59:59&quot;, &quot;node&quot;: &quot;资金拨付&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 62, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 30, &quot;name&quot;: &quot;2026年未来能源首台（套）首批次国家及市级认定支持&quot;, &quot;dept&quot;: &quot;高端汽车和新能源产业局&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-08-21&quot;, &quot;end&quot;: &quot;2026-09-11 23:59:59&quot;, &quot;node&quot;: &quot;资金拨付&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 57, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 31, &quot;name&quot;: &quot;经开区2026年上半年“算力券”&quot;, &quot;dept&quot;: &quot;信息技术产业局&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-08-31&quot;, &quot;end&quot;: &quot;2026-09-20 23:59:59&quot;, &quot;node&quot;: &quot;项目公示&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 51, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 32, &quot;name&quot;: &quot;2025年亦城人才第二年度专项奖励资金第一批集中兑现&quot;, &quot;dept&quot;: &quot;组织人事部&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-09-08&quot;, &quot;end&quot;: &quot;2026-10-10 23:59:59&quot;, &quot;node&quot;: &quot;联合审查&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 41, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 33, &quot;name&quot;: &quot;2024-2025年度支持医药科技服务业发展奖励&quot;, &quot;dept&quot;: &quot;生物技术和大健康产业局&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-09-17&quot;, &quot;end&quot;: &quot;2026-10-12 23:59:59&quot;, &quot;node&quot;: &quot;专家评审&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 40, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 34, &quot;name&quot;: &quot;2026年未来能源首台（套）首批次国家及市级认定支持（第二批）&quot;, &quot;dept&quot;: &quot;高端汽车和新能源产业局&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-09-18&quot;, &quot;end&quot;: &quot;2026-10-08 23:59:59&quot;, &quot;node&quot;: &quot;资金拨付&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 43, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 35, &quot;name&quot;: &quot;2026年中小企业空间载体支持（第二批）&quot;, &quot;dept&quot;: &quot;科技和产业促进局&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-09-22&quot;, &quot;end&quot;: &quot;2026-10-30 23:59:59&quot;, &quot;node&quot;: &quot;资金拨付&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 26, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 36, &quot;name&quot;: &quot;2026年机器人首试首用配套奖励&quot;, &quot;dept&quot;: &quot;机器人和智能制造产业局&quot;, &quot;type&quot;: &quot;标准事项&quot;, &quot;start&quot;: &quot;2026-09-23&quot;, &quot;end&quot;: &quot;2026-10-12 23:59:59&quot;, &quot;node&quot;: &quot;实质审核二审&quot;, &quot;limit&quot;: 30, &quot;elapsed&quot;: 40, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 37, &quot;name&quot;: &quot;2026年具身智能实训场认定奖励&quot;, &quot;dept&quot;: &quot;机器人和智能制造产业局&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-09-23&quot;, &quot;end&quot;: &quot;2026-10-12 23:59:59&quot;, &quot;node&quot;: &quot;确定扶持结果&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 40, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 38, &quot;name&quot;: &quot;2026年人形机器人整机推广支持&quot;, &quot;dept&quot;: &quot;机器人和智能制造产业局&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-09-23&quot;, &quot;end&quot;: &quot;2026-10-12 23:59:59&quot;, &quot;node&quot;: &quot;确定扶持结果&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 40, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 39, &quot;name&quot;: &quot;2026年具身智能机器人租赁补贴&quot;, &quot;dept&quot;: &quot;机器人和智能制造产业局&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-09-23&quot;, &quot;end&quot;: &quot;2026-10-12 23:59:59&quot;, &quot;node&quot;: &quot;实质审核二审&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 40, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 40, &quot;name&quot;: &quot;2026年具身智能机器人核心部组件流通奖励&quot;, &quot;dept&quot;: &quot;机器人和智能制造产业局&quot;, &quot;type&quot;: &quot;标准事项&quot;, &quot;start&quot;: &quot;2026-09-23&quot;, &quot;end&quot;: &quot;2026-10-12 23:59:59&quot;, &quot;node&quot;: &quot;实质审核二审&quot;, &quot;limit&quot;: 30, &quot;elapsed&quot;: 40, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 41, &quot;name&quot;: &quot;2026年具身智能机器人二次开发社区建设资金支持&quot;, &quot;dept&quot;: &quot;机器人和智能制造产业局&quot;, &quot;type&quot;: &quot;标准事项&quot;, &quot;start&quot;: &quot;2026-09-23&quot;, &quot;end&quot;: &quot;2026-10-12 23:59:59&quot;, &quot;node&quot;: &quot;实质审核二审&quot;, &quot;limit&quot;: 30, &quot;elapsed&quot;: 40, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 42, &quot;name&quot;: &quot;2026年机器人领域首台（套）奖励&quot;, &quot;dept&quot;: &quot;机器人和智能制造产业局&quot;, &quot;type&quot;: &quot;标准事项&quot;, &quot;start&quot;: &quot;2026-09-23&quot;, &quot;end&quot;: &quot;2026-10-12 23:59:59&quot;, &quot;node&quot;: &quot;项目公示&quot;, &quot;limit&quot;: 30, &quot;elapsed&quot;: 40, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 43, &quot;name&quot;: &quot;2026年支持提升平台能级奖励&quot;, &quot;dept&quot;: &quot;经济发展局&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-09-29&quot;, &quot;end&quot;: &quot;2026-10-19 23:59:59&quot;, &quot;node&quot;: &quot;确定扶持结果&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 35, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 44, &quot;name&quot;: &quot;2026年支持品牌培育奖励&quot;, &quot;dept&quot;: &quot;经济发展局&quot;, &quot;type&quot;: &quot;标准事项&quot;, &quot;start&quot;: &quot;2026-09-29&quot;, &quot;end&quot;: &quot;2026-10-19 23:59:59&quot;, &quot;node&quot;: &quot;线下受理&quot;, &quot;limit&quot;: 30, &quot;elapsed&quot;: 35, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 45, &quot;name&quot;: &quot;2026年商业航天发射保险补贴&quot;, &quot;dept&quot;: &quot;机器人和智能制造产业局&quot;, &quot;type&quot;: &quot;标准事项&quot;, &quot;start&quot;: &quot;2026-09-30&quot;, &quot;end&quot;: &quot;2026-10-23 23:59:59&quot;, &quot;node&quot;: &quot;项目公示&quot;, &quot;limit&quot;: 30, &quot;elapsed&quot;: 31, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 46, &quot;name&quot;: &quot;2026年商业航天发射测控服务费补贴&quot;, &quot;dept&quot;: &quot;机器人和智能制造产业局&quot;, &quot;type&quot;: &quot;标准事项&quot;, &quot;start&quot;: &quot;2026-09-30&quot;, &quot;end&quot;: &quot;2026-10-23 23:59:59&quot;, &quot;node&quot;: &quot;项目公示&quot;, &quot;limit&quot;: 30, &quot;elapsed&quot;: 31, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 47, &quot;name&quot;: &quot;2026年亦城人才备案认定&quot;, &quot;dept&quot;: &quot;组织人事部&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-10-09&quot;, &quot;end&quot;: &quot;2026-11-20 23:59:59&quot;, &quot;node&quot;: &quot;联合审查&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 11, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 48, &quot;name&quot;: &quot;2025年度加速原创精品游戏创新应用及上线支持&quot;, &quot;dept&quot;: &quot;宣传文化部&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-10-10&quot;, &quot;end&quot;: &quot;2026-10-30 23:59:59&quot;, &quot;node&quot;: &quot;实质审核&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 26, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 49, &quot;name&quot;: &quot;2025年度职业电竞俱乐部运营发展及参赛获奖奖励&quot;, &quot;dept&quot;: &quot;宣传文化部&quot;, &quot;type&quot;: &quot;标准事项&quot;, &quot;start&quot;: &quot;2026-10-10&quot;, &quot;end&quot;: &quot;2026-10-30 23:59:59&quot;, &quot;node&quot;: &quot;实质审核&quot;, &quot;limit&quot;: 30, &quot;elapsed&quot;: 26, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 50, &quot;name&quot;: &quot;2025年度举办职业电竞赛事支持&quot;, &quot;dept&quot;: &quot;宣传文化部&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-10-10&quot;, &quot;end&quot;: &quot;2026-10-30 23:59:59&quot;, &quot;node&quot;: &quot;实质审核&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 26, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 51, &quot;name&quot;: &quot;经开区2026年数据券补贴&quot;, &quot;dept&quot;: &quot;市双智办&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-10-12&quot;, &quot;end&quot;: &quot;2026-11-06 23:59:59&quot;, &quot;node&quot;: &quot;确定扶持结果&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 21, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 52, &quot;name&quot;: &quot;2026年智慧城市创新标杆场景补贴&quot;, &quot;dept&quot;: &quot;市双智办&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-10-12&quot;, &quot;end&quot;: &quot;2026-11-02 23:59:59&quot;, &quot;node&quot;: &quot;专家评审&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 25, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 53, &quot;name&quot;: &quot;2026年“智能终端创新技术加速转化”专项奖励&quot;, &quot;dept&quot;: &quot;信息技术产业局&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-10-13&quot;, &quot;end&quot;: &quot;2026-11-03 23:59:59&quot;, &quot;node&quot;: &quot;专家评审&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 24, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 54, &quot;name&quot;: &quot;2026年“智能终端空间载体支持”专项奖励&quot;, &quot;dept&quot;: &quot;信息技术产业局&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-10-13&quot;, &quot;end&quot;: &quot;2026-11-03 23:59:59&quot;, &quot;node&quot;: &quot;确定扶持结果&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 24, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 55, &quot;name&quot;: &quot;2026年“打造词元分发与技能获取中枢”专项奖励&quot;, &quot;dept&quot;: &quot;信息技术产业局&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-10-21&quot;, &quot;end&quot;: &quot;2026-11-09 23:59:59&quot;, &quot;node&quot;: &quot;项目公示&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 20, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 56, &quot;name&quot;: &quot;2026年乘用车新车型上市支持（第四次）&quot;, &quot;dept&quot;: &quot;高端汽车和新能源产业局&quot;, &quot;type&quot;: &quot;标准事项&quot;, &quot;start&quot;: &quot;2026-10-23&quot;, &quot;end&quot;: &quot;2026-10-26 23:59:59&quot;, &quot;node&quot;: &quot;资金拨付&quot;, &quot;limit&quot;: 30, &quot;elapsed&quot;: 30, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 57, &quot;name&quot;: &quot;2026年乘用车新车型产量支持（第四次）&quot;, &quot;dept&quot;: &quot;高端汽车和新能源产业局&quot;, &quot;type&quot;: &quot;标准事项&quot;, &quot;start&quot;: &quot;2026-10-23&quot;, &quot;end&quot;: &quot;2026-10-26 23:59:59&quot;, &quot;node&quot;: &quot;资金拨付&quot;, &quot;limit&quot;: 30, &quot;elapsed&quot;: 30, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 58, &quot;name&quot;: &quot;2026年“OPC券”专项奖励&quot;, &quot;dept&quot;: &quot;信息技术产业局&quot;, &quot;type&quot;: &quot;标准事项&quot;, &quot;start&quot;: &quot;2026-10-26&quot;, &quot;end&quot;: &quot;2026-11-16 23:59:59&quot;, &quot;node&quot;: &quot;确定扶持结果&quot;, &quot;limit&quot;: 30, &quot;elapsed&quot;: 15, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 59, &quot;name&quot;: &quot;2026年人工智能产业在校实习生支持&quot;, &quot;dept&quot;: &quot;信息技术产业局&quot;, &quot;type&quot;: &quot;标准事项&quot;, &quot;start&quot;: &quot;2026-10-30&quot;, &quot;end&quot;: &quot;2026-11-18 23:59:59&quot;, &quot;node&quot;: &quot;确定扶持结果&quot;, &quot;limit&quot;: 30, &quot;elapsed&quot;: 13, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 60, &quot;name&quot;: &quot;2026年人工智能创新创业人才支持&quot;, &quot;dept&quot;: &quot;信息技术产业局&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-10-30&quot;, &quot;end&quot;: &quot;2026-11-18 23:59:59&quot;, &quot;node&quot;: &quot;专家评审&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 13, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 61, &quot;name&quot;: &quot;2024年绿色低碳高质量发展资金奖励（创建绿色安全和样板工地）项目奖励&quot;, &quot;dept&quot;: &quot;开发建设局&quot;, &quot;type&quot;: &quot;免申即享&quot;, &quot;start&quot;: &quot;2026-11-04&quot;, &quot;end&quot;: &quot;2026-11-10 23:59:59&quot;, &quot;node&quot;: &quot;拨付确认&quot;, &quot;limit&quot;: 20, &quot;elapsed&quot;: 19, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 62, &quot;name&quot;: &quot;2026年小微企业贷款贴息奖励&quot;, &quot;dept&quot;: &quot;商务金融局&quot;, &quot;type&quot;: &quot;免申即享&quot;, &quot;start&quot;: &quot;2026-11-06&quot;, &quot;end&quot;: &quot;2026-11-12 23:59:59&quot;, &quot;node&quot;: &quot;拨付确认&quot;, &quot;limit&quot;: 20, &quot;elapsed&quot;: 17, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 63, &quot;name&quot;: &quot;2026年人工智能产业交流活动支持&quot;, &quot;dept&quot;: &quot;信息技术产业局&quot;, &quot;type&quot;: &quot;标准事项&quot;, &quot;start&quot;: &quot;2026-11-11&quot;, &quot;end&quot;: &quot;2026-11-30 23:59:59&quot;, &quot;node&quot;: &quot;确定扶持结果&quot;, &quot;limit&quot;: 30, &quot;elapsed&quot;: 5, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 66, &quot;name&quot;: &quot;2026年首都科技创新券配套支持&quot;, &quot;dept&quot;: &quot;科技和产业促进局&quot;, &quot;type&quot;: &quot;免申即享&quot;, &quot;start&quot;: &quot;2026-11-23&quot;, &quot;end&quot;: &quot;2026-11-27 23:59:59&quot;, &quot;node&quot;: &quot;拨付确认&quot;, &quot;limit&quot;: 20, &quot;elapsed&quot;: 6, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 67, &quot;name&quot;: &quot;2026年“开放赋能行动”奖励&quot;, &quot;dept&quot;: &quot;商务金融局&quot;, &quot;type&quot;: &quot;标准事项&quot;, &quot;start&quot;: &quot;2026-11-24&quot;, &quot;end&quot;: &quot;2026-11-30 23:59:59&quot;, &quot;node&quot;: &quot;确定扶持结果&quot;, &quot;limit&quot;: 30, &quot;elapsed&quot;: 5, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 68, &quot;name&quot;: &quot;2026年“两业融合行动”奖励&quot;, &quot;dept&quot;: &quot;商务金融局&quot;, &quot;type&quot;: &quot;标准事项&quot;, &quot;start&quot;: &quot;2026-11-24&quot;, &quot;end&quot;: &quot;2026-11-30 23:59:59&quot;, &quot;node&quot;: &quot;确定扶持结果&quot;, &quot;limit&quot;: 30, &quot;elapsed&quot;: 5, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 69, &quot;name&quot;: &quot;2025年总部企业认定奖励（第二年度）&quot;, &quot;dept&quot;: &quot;商务金融局&quot;, &quot;type&quot;: &quot;免申即享&quot;, &quot;start&quot;: &quot;2026-11-25&quot;, &quot;end&quot;: &quot;2026-12-01 23:59:59&quot;, &quot;node&quot;: &quot;拨付申请&quot;, &quot;limit&quot;: 20, &quot;elapsed&quot;: 4, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 70, &quot;name&quot;: &quot;2024年总部企业认定奖励（第三年度）&quot;, &quot;dept&quot;: &quot;商务金融局&quot;, &quot;type&quot;: &quot;免申即享&quot;, &quot;start&quot;: &quot;2026-11-25&quot;, &quot;end&quot;: &quot;2026-12-01 23:59:59&quot;, &quot;node&quot;: &quot;拨付申请&quot;, &quot;limit&quot;: 20, &quot;elapsed&quot;: 4, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 71, &quot;name&quot;: &quot;2025年外资研发中心认定奖励（第二年度）&quot;, &quot;dept&quot;: &quot;商务金融局&quot;, &quot;type&quot;: &quot;免申即享&quot;, &quot;start&quot;: &quot;2026-11-25&quot;, &quot;end&quot;: &quot;2026-12-01 23:59:59&quot;, &quot;node&quot;: &quot;拨付申请&quot;, &quot;limit&quot;: 20, &quot;elapsed&quot;: 4, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 72, &quot;name&quot;: &quot;2024年外资研发中心认定奖励（第三年度）&quot;, &quot;dept&quot;: &quot;商务金融局&quot;, &quot;type&quot;: &quot;免申即享&quot;, &quot;start&quot;: &quot;2026-11-25&quot;, &quot;end&quot;: &quot;2026-12-01 23:59:59&quot;, &quot;node&quot;: &quot;拨付申请&quot;, &quot;limit&quot;: 20, &quot;elapsed&quot;: 4, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 73, &quot;name&quot;: &quot;2025年跨国公司全球研发中心奖励（第二年度）&quot;, &quot;dept&quot;: &quot;商务金融局&quot;, &quot;type&quot;: &quot;免申即享&quot;, &quot;start&quot;: &quot;2026-11-25&quot;, &quot;end&quot;: &quot;2026-12-01 23:59:59&quot;, &quot;node&quot;: &quot;拨付申请&quot;, &quot;limit&quot;: 20, &quot;elapsed&quot;: 4, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 74, &quot;name&quot;: &quot;2024年跨国公司全球研发中心奖励（第三年度）&quot;, &quot;dept&quot;: &quot;商务金融局&quot;, &quot;type&quot;: &quot;免申即享&quot;, &quot;start&quot;: &quot;2026-11-25&quot;, &quot;end&quot;: &quot;2026-12-01 23:59:59&quot;, &quot;node&quot;: &quot;拨付申请&quot;, &quot;limit&quot;: 20, &quot;elapsed&quot;: 4, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 75, &quot;name&quot;: &quot;2026年外资研发中心认定奖励&quot;, &quot;dept&quot;: &quot;商务金融局&quot;, &quot;type&quot;: &quot;免申即享&quot;, &quot;start&quot;: &quot;2026-11-25&quot;, &quot;end&quot;: &quot;2026-12-01 23:59:59&quot;, &quot;node&quot;: &quot;拨付申请&quot;, &quot;limit&quot;: 20, &quot;elapsed&quot;: 4, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 78, &quot;name&quot;: &quot;2026年度未来能源关键技术创新研发支持（提前批）&quot;, &quot;dept&quot;: &quot;高端汽车和新能源产业局&quot;, &quot;type&quot;: &quot;评审类事项&quot;, &quot;start&quot;: &quot;2026-11-26&quot;, &quot;end&quot;: &quot;2026-12-02 23:59:59&quot;, &quot;node&quot;: &quot;实质审核&quot;, &quot;limit&quot;: 60, &quot;elapsed&quot;: 3, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 82, &quot;name&quot;: &quot;2026年产业扶持项目（第四批）&quot;, &quot;dept&quot;: &quot;科技和产业促进局&quot;, &quot;type&quot;: &quot;标准事项&quot;, &quot;start&quot;: &quot;2026-11-27&quot;, &quot;end&quot;: &quot;2026-12-01 23:59:59&quot;, &quot;node&quot;: &quot;资金拨付&quot;, &quot;limit&quot;: 30, &quot;elapsed&quot;: 4, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 86, &quot;name&quot;: &quot;2025年重大专项配套资金奖励项目&quot;, &quot;dept&quot;: &quot;科技和产业促进局&quot;, &quot;type&quot;: &quot;免申即享&quot;, &quot;start&quot;: &quot;2026-12-01&quot;, &quot;end&quot;: &quot;2026-12-01 23:59:59&quot;, &quot;node&quot;: &quot;拨付确认&quot;, &quot;limit&quot;: 20, &quot;elapsed&quot;: 4, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 87, &quot;name&quot;: &quot;经开区青年人才培养资助项目尾款（第二批）事项&quot;, &quot;dept&quot;: &quot;组织人事部&quot;, &quot;type&quot;: &quot;免申即享&quot;, &quot;start&quot;: &quot;2026-12-02&quot;, &quot;end&quot;: &quot;2026-12-02 23:59:59&quot;, &quot;node&quot;: &quot;拨付申请&quot;, &quot;limit&quot;: 20, &quot;elapsed&quot;: 3, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 88, &quot;name&quot;: &quot;2026年乘用车新车型产量支持（第五次）&quot;, &quot;dept&quot;: &quot;高端汽车和新能源产业局&quot;, &quot;type&quot;: &quot;标准事项&quot;, &quot;start&quot;: &quot;2026-12-02&quot;, &quot;end&quot;: &quot;2026-12-06 23:59:59&quot;, &quot;node&quot;: &quot;确定扶持结果&quot;, &quot;limit&quot;: 30, &quot;elapsed&quot;: 1, &quot;ownerName&quot;: &quot;张三&quot;}, {&quot;id&quot;: 89, &quot;name&quot;: &quot;2026年乘用车新车型上市支持（第五次）&quot;, &quot;dept&quot;: &quot;高端汽车和新能源产业局&quot;, &quot;type&quot;: &quot;标准事项&quot;, &quot;start&quot;: &quot;2026-12-02&quot;, &quot;end&quot;: &quot;2026-12-06 23:59:59&quot;, &quot;node&quot;: &quot;实质审核&quot;, &quot;limit&quot;: 30, &quot;elapsed&quot;: 1, &quot;ownerName&quot;: &quot;张三&quot;}]&lt;/script&gt;
+&lt;div id=&quot;overdue-chat&quot;&gt;
+&lt;style&gt;
+#overdue-chat{--oc-bg:light-dark(#fff,#20242c);--oc-soft:light-dark(#f5f7fb,#282e38);--oc-text:light-dark(#25334a,#e5eaf3);--oc-muted:light-dark(#69768a,#aeb9ca);--oc-line:light-dark(#e4e9f2,#404a5b);--oc-blue:light-dark(#3965dc,#9bb9ff);--oc-tint:light-dark(#edf2ff,#303c56);--oc-red:light-dark(#bf4050,#ff9aa5);--oc-amber:light-dark(#94600b,#e8bd70);--oc-green:light-dark(#28795d,#90d7ba);font:14px/1.65 -apple-system,BlinkMacSystemFont,&#x27;PingFang SC&#x27;,sans-serif;color:var(--oc-text);background:var(--oc-bg);border:1px solid var(--oc-line);border-radius:16px;overflow:hidden}
+#overdue-chat *{box-sizing:border-box}#overdue-chat button,#overdue-chat input,#overdue-chat select,#overdue-chat textarea{font:inherit;color:inherit}#overdue-chat button{background:var(--oc-bg);border:1px solid var(--oc-line);border-radius:8px;padding:7px 11px;cursor:var(--cursor-interaction,pointer)}#overdue-chat button:hover{background:var(--oc-soft)}#overdue-chat button:disabled{opacity:.45;cursor:default}#overdue-chat .primary{background:var(--oc-blue);color:light-dark(#fff,#17233e);border-color:var(--oc-blue)}#overdue-chat .chrome{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 24px;border-bottom:1px solid var(--oc-line);padding-right:100px}#overdue-chat .mark{width:32px;height:32px;display:grid;place-items:center;background:var(--oc-tint);color:var(--oc-blue);border-radius:10px;font-size:21px}#overdue-chat .muted{color:var(--oc-muted);font-size:12px}#overdue-chat .chrome strong{font-size:15px}#overdue-chat .shell{display:grid;grid-template-columns:150px minmax(0,1fr)}#overdue-chat aside{padding:22px 12px;background:var(--oc-soft);border-right:1px solid var(--oc-line)}#overdue-chat .navtext{padding:11px 10px;color:var(--oc-muted);font-size:13px}#overdue-chat .navtext.selected{color:var(--oc-blue);background:var(--oc-tint);border-radius:8px}#overdue-chat main{min-width:0;padding:24px}#overdue-chat .thread{display:flex;flex-direction:column;gap:24px}#overdue-chat .user{align-self:flex-end;max-width:90%;padding:12px 16px;border-radius:14px 14px 3px 14px;background:var(--oc-tint)}#overdue-chat .assistant{min-width:0}#overdue-chat .identity{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-weight:600}#overdue-chat .identity .mark{width:26px;height:26px;font-size:17px}#overdue-chat p{margin:0 0 10px}#overdue-chat h3{font-size:15px;margin:0}#overdue-chat .result{border:1px solid var(--oc-line);border-radius:12px;margin-top:14px;overflow:hidden}#overdue-chat .resulthead{padding:15px 16px;border-bottom:1px solid var(--oc-line);display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}#overdue-chat .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:14px 6px;background:var(--oc-soft)}#overdue-chat .metric{border:0;border-radius:0;padding:0 8px;background:transparent;text-align:left}#overdue-chat .metric b{display:block;font-size:25px;font-weight:600;line-height:1.5}#overdue-chat .metric span{font-size:12px;color:var(--oc-muted)}#overdue-chat .red{color:var(--oc-red)}#overdue-chat .amber{color:var(--oc-amber)}#overdue-chat .green{color:var(--oc-green)}#overdue-chat .tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 16px}#overdue-chat input,#overdue-chat select{border:1px solid var(--oc-line);border-radius:7px;background:var(--oc-bg);padding:6px 8px;max-width:100%;min-width:0}#overdue-chat input[type=search]{width:160px}#overdue-chat .tablewrap{overflow-x:auto;padding:0 16px}#overdue-chat table{width:100%;border-collapse:collapse;min-width:520px;font-size:12px}#overdue-chat th{font-weight:500;color:var(--oc-muted);background:var(--oc-soft);text-align:left;white-space:nowrap}#overdue-chat td,#overdue-chat th{padding:11px 7px;border-bottom:1px solid var(--oc-line);vertical-align:top}#overdue-chat td:nth-child(2){min-width:180px}#overdue-chat .link{padding:0;border:0;background:transparent;color:var(--oc-blue);text-align:left}#overdue-chat .risk{white-space:nowrap}#overdue-chat .foot{padding:12px 16px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}#overdue-chat .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#overdue-chat details{margin:12px 16px;color:var(--oc-muted);font-size:12px}#overdue-chat summary{cursor:var(--cursor-interaction,pointer)}#overdue-chat .detail{padding:16px;background:var(--oc-soft);margin:12px 16px;border-radius:8px}#overdue-chat .detail dl{display:grid;grid-template-columns:110px 1fr;gap:7px;font-size:13px;margin:10px 0}#overdue-chat dt{color:var(--oc-muted)}#overdue-chat dd{margin:0;overflow-wrap:anywhere}#overdue-chat .composer{margin-top:26px;border:1px solid var(--oc-line);border-radius:14px;padding:12px;background:var(--oc-bg)}#overdue-chat textarea{display:block;resize:vertical;min-height:64px;width:100%;border:0;background:transparent;padding:6px;outline-offset:3px}#overdue-chat .composer .row{justify-content:space-between}#overdue-chat [hidden]{display:none!important}#overdue-chat .notice{color:var(--oc-blue);font-size:12px;margin:10px 16px}#overdue-chat .archive{color:var(--oc-muted);font-size:11px;margin-top:12px}
+@media(max-width:760px){#overdue-chat .shell{grid-template-columns:1fr}#overdue-chat aside{display:none}#overdue-chat main{padding:16px}#overdue-chat .chrome{padding-left:16px}#overdue-chat .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#overdue-chat .tools{padding:12px}#overdue-chat .tools input,#overdue-chat .tools select{flex:1 1 120px}#overdue-chat .detail dl{grid-template-columns:1fr;gap:2px}#overdue-chat .detail dd{margin-bottom:8px}}
+
+/* Center the conversation column with generous desktop gutters. */
+#overdue-chat main{padding:40px clamp(24px,5vw,96px) 30px;background:var(--oc-soft)}
+#overdue-chat main&gt;.thread,#overdue-chat main&gt;.composer,#overdue-chat main&gt;.muted{width:100%;max-width:1040px;margin-left:auto;margin-right:auto}
+#overdue-chat .thread{gap:36px}
+#overdue-chat .assistant{padding:0 4px}
+#overdue-chat .user{max-width:76%;padding:14px 20px}
+#overdue-chat .identity{margin-bottom:16px}
+#overdue-chat .result{margin-top:18px;background:var(--oc-bg)}
+#overdue-chat .composer{margin-top:36px;padding:16px 18px}
+#overdue-chat textarea{min-height:82px}
+@media(min-width:1440px){#overdue-chat main{padding-top:48px;padding-bottom:40px}}
+@media(max-width:760px){#overdue-chat main{padding:24px 16px}#overdue-chat .thread{gap:28px}#overdue-chat .assistant{padding:0}#overdue-chat .user{max-width:90%}#overdue-chat .composer{margin-top:28px;padding:12px}#overdue-chat textarea{min-height:64px}}
+
+#overdue-chat .expanded-row&gt;td{padding:0 14px 16px;background:var(--oc-soft)}
+#overdue-chat .inline-detail dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 24px;margin:0;padding:16px 0 0}
+#overdue-chat .inline-detail dt{font-size:12px;margin-bottom:4px}
+#overdue-chat .inline-detail dd{font-size:13px;margin:0;overflow-wrap:anywhere}
+@media(max-width:760px){#overdue-chat .inline-detail dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+
+#overdue-chat .user-mention{display:block;width:fit-content;font-size:12px;color:var(--oc-blue);margin-bottom:6px}
+
+#overdue-chat .assistant{color-scheme:light;--oc-bg:#fff;--oc-soft:#f5f7fb;--oc-text:#25334a;--oc-muted:#69768a;--oc-line:#e4e9f2;--oc-blue:#3965dc;--oc-tint:#edf2ff;--oc-red:#bf4050;--oc-amber:#94600b;--oc-green:#28795d;background:#fff;color:var(--oc-text);padding:20px;border-radius:14px}
+@media(max-width:760px){#overdue-chat .assistant{padding:16px}}
+
+#overdue-chat .user{scroll-margin-top:24px}
+
+#overdue-chat .reminder-scope-item{padding:8px 0}#overdue-chat .reminder-scope-item+ .reminder-scope-item{border-top:1px solid var(--oc-line)}
+
+@media(max-width:760px){#overdue-chat .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+
+
+#overdue-chat details.reminder-scope{margin:20px 0;padding:18px 20px;background:var(--oc-soft);border:1px solid var(--oc-line);border-radius:12px;color:var(--oc-text);font-size:14px;line-height:1.8}
+#overdue-chat .reminder-scope&gt;summary{font-size:16px;font-weight:600;color:var(--oc-text)}
+#overdue-chat .reminder-scope .reminder-scope-item{padding:16px 0}
+#overdue-chat .reminder-scope .reminder-scope-item:last-child{padding-bottom:0}
+#overdue-chat .reminder-item-name{font-size:16px;font-weight:600;margin-bottom:8px;overflow-wrap:anywhere}
+#overdue-chat .reminder-item-dept{font-size:14px;margin-bottom:4px}
+#overdue-chat .reminder-item-owner{font-size:15px}
+#overdue-chat .reminder-item-owner strong{color:var(--oc-blue)}
+@media(max-width:760px){#overdue-chat details.reminder-scope{padding:16px}}
+
+#overdue-chat .reminder-item-risk{font-size:15px;margin-bottom:8px}
+
+#overdue-chat details.reminder-scope{font-size:13px}
+#overdue-chat .reminder-scope&gt;summary{font-size:14px}
+#overdue-chat .reminder-item-name{font-size:14px}
+#overdue-chat .reminder-item-dept,#overdue-chat .reminder-item-owner,#overdue-chat .reminder-item-risk{font-size:13px}
+
+#overdue-chat details.reminder-scope{padding:14px 16px;margin:16px 0}
+#overdue-chat .reminder-scope .reminder-scope-item{padding:12px 0}
+#overdue-chat .reminder-item-name{margin-bottom:6px;line-height:1.6}
+#overdue-chat .reminder-item-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 24px;line-height:1.7}
+#overdue-chat .reminder-item-meta .reminder-item-risk,#overdue-chat .reminder-item-meta .reminder-item-dept,#overdue-chat .reminder-item-meta .reminder-item-owner{margin:0;font-size:13px}
+#overdue-chat .reminder-item-meta .reminder-item-owner{white-space:nowrap}
+@media(max-width:760px){#overdue-chat .reminder-item-meta{gap:4px 16px}#overdue-chat details.reminder-scope{padding:12px}}
+&lt;/style&gt;
+&lt;header class=&quot;chrome&quot;&gt;&lt;span class=&quot;mark&quot;&gt;◎&lt;/span&gt;&lt;strong&gt;亦城数智人&lt;/strong&gt;&lt;span class=&quot;muted&quot;&gt;事项逾期监测 · 对话版&lt;/span&gt;&lt;/header&gt;
+&lt;div class=&quot;shell&quot;&gt;&lt;aside&gt;&lt;button id=&quot;oc-new&quot;&gt;＋ 开启新会话&lt;/button&gt;&lt;div class=&quot;navtext&quot;&gt;个人空间&lt;/div&gt;&lt;div class=&quot;navtext&quot;&gt;知识中心&lt;/div&gt;&lt;div class=&quot;navtext&quot;&gt;能力中心&lt;/div&gt;&lt;div class=&quot;navtext&quot;&gt;任务中心&lt;/div&gt;&lt;div class=&quot;navtext&quot;&gt;集成中心&lt;/div&gt;&lt;div class=&quot;navtext muted&quot;&gt;历史记录&lt;/div&gt;&lt;div class=&quot;navtext selected&quot;&gt;事项逾期情况查询&lt;/div&gt;&lt;/aside&gt;
+&lt;main&gt;&lt;div class=&quot;thread&quot; id=&quot;oc-thread&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;&lt;div class=&quot;composer&quot; id=&quot;oc-form&quot;&gt;&lt;textarea id=&quot;oc-input&quot; aria-label=&quot;输入监测问题&quot; placeholder=&quot;继续提问，例如：只看信息技术产业局的已逾期事项&quot;&gt;&lt;/textarea&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;muted&quot;&gt;✧ 事项逾期监测　·　Enter 发送&lt;/span&gt;&lt;button class=&quot;primary&quot; type=&quot;button&quot; id=&quot;oc-send&quot;&gt;发送 ↑&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/main&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+(()=&gt;{
+const root=document.getElementById(&#x27;overdue-chat&#x27;),$=s=&gt;root.querySelector(s),thread=$(&#x27;#oc-thread&#x27;),data=JSON.parse(document.getElementById(&#x27;overdue-data&#x27;).textContent);
+const esc=s=&gt;String(s??&#x27;&#x27;).replace(/[&amp;&lt;&gt;&quot;&#x27;]/g,c=&gt;({&#x27;&amp;&#x27;:&#x27;&amp;amp;&#x27;,&#x27;&lt;&#x27;:&#x27;&amp;lt;&#x27;,&#x27;&gt;&#x27;:&#x27;&amp;gt;&#x27;,&#x27;&quot;&#x27;:&#x27;&amp;quot;&#x27;,&quot;&#x27;&quot;:&#x27;&amp;#39;&#x27;}[c]));
+const threshold=5;let scope={dept:&#x27;&#x27;,status:&#x27;&#x27;,search:&#x27;&#x27;},pending=null,current=null,lastPage=1;
+const records=[];
+const status=x=&gt;x.elapsed===null?&#x27;待补充&#x27;:x.elapsed&gt;x.limit?&#x27;已逾期&#x27;:x.elapsed===x.limit?&#x27;今日到期&#x27;:x.limit-x.elapsed&lt;=threshold?&#x27;即将逾期&#x27;:&#x27;正常办理&#x27;;
+const eligible=x=&gt;[&#x27;已逾期&#x27;,&#x27;今日到期&#x27;,&#x27;即将逾期&#x27;].includes(status(x));
+const desc=x=&gt;x.elapsed===null?&#x27;计时数据待补充&#x27;:x.elapsed&gt;x.limit?&#x27;逾期 &#x27;+(x.elapsed-x.limit)+&#x27; 工作日&#x27;:x.elapsed===x.limit?&#x27;今日应完成&#x27;:&#x27;剩余 &#x27;+(x.limit-x.elapsed)+&#x27; 工作日&#x27;;
+const color=x=&gt;status(x)===&#x27;已逾期&#x27;?&#x27;red&#x27;:status(x)===&#x27;正常办理&#x27;?&#x27;green&#x27;:&#x27;amber&#x27;;
+const depts=[...new Set(data.map(x=&gt;x.dept))];
+function list(s){return data.filter(x=&gt;(!s.dept||x.dept===s.dept)&amp;&amp;(!s.status||(s.status===&#x27;逾期及到期&#x27;?eligible(x):s.status===&#x27;到期事项&#x27;?[&#x27;今日到期&#x27;,&#x27;即将逾期&#x27;].includes(status(x)):s.status.split(&#x27;、&#x27;).includes(status(x))))&amp;&amp;x.name.includes(s.search)).sort((a,b)=&gt;a.limit-a.elapsed-(b.limit-b.elapsed));}
+function message(q){if(current){current.querySelectorAll(&#x27;button,input,select&#x27;).forEach(e=&gt;{if(!e.closest(&#x27;[data-monitor-results]&#x27;))e.disabled=true});const a=document.createElement(&#x27;div&#x27;);a.className=&#x27;archive&#x27;;a.textContent=current.querySelector(&#x27;[data-monitor-results]&#x27;)?&#x27;以上为本轮查询结果，可继续筛选、选择事项并发送提醒。&#x27;:&#x27;以上为本轮查询快照，可在下方继续查询。&#x27;;current.append(a)}pending=null;const u=document.createElement(&#x27;div&#x27;);u.className=&#x27;user&#x27;;const mention=document.createElement(&#x27;span&#x27;);mention.className=&#x27;user-mention&#x27;;mention.textContent=&#x27;@事项逾期监测&#x27;;const question=document.createElement(&#x27;div&#x27;);question.textContent=q.replace(/@事项逾期监测\s*/g,&#x27;&#x27;).trim();u.append(mention,question);thread.append(u);const a=document.createElement(&#x27;section&#x27;);a.className=&#x27;assistant&#x27;;a.dataset.question=q;a.innerHTML=&#x27;&lt;div class=&quot;identity&quot;&gt;&lt;span class=&quot;mark&quot;&gt;◎&lt;/span&gt;小亦&lt;/div&gt;&#x27;;thread.append(a);current=a;return a;}
+function results(a,initialPage=1){let page=initialPage,selected=new Set(),expanded=new Set();const s={...scope};const box=document.createElement(&#x27;div&#x27;);box.className=&#x27;result&#x27;;box.setAttribute(&#x27;data-monitor-results&#x27;,&#x27;&#x27;);a.append(box);
+function render(){const all=list(s),pages=Math.max(1,Math.ceil(all.length/8));page=Math.max(1,Math.min(page,pages));lastPage=page;const rows=all.slice((page-1)*8,page*8);const summary=a.querySelector(&#x27;[data-query-summary]&#x27;);if(summary){const count=k=&gt;all.filter(x=&gt;status(x)===k).length;const overdue=count(&#x27;已逾期&#x27;),today=count(&#x27;今日到期&#x27;),soon=count(&#x27;即将逾期&#x27;),normal=count(&#x27;正常办理&#x27;);const region=s.dept||&#x27;各部门&#x27;;let text=&#x27;&#x27;;if(!all.length){text=&#x27;未查到符合当前筛选条件的事项，可调整部门、状态或名称关键词后查询。&#x27;;}else if(s.status===&#x27;已逾期&#x27;){text=region+&#x27;共有 &#x27;+overdue+&#x27; 项事项已逾期，建议优先联系当前办理负责人，核实进度并督促办理。&#x27;;}else if(s.status===&#x27;今日到期&#x27;){text=region+&#x27;有 &#x27;+today+&#x27; 项事项今日到期，建议及时联系当前办理负责人，确认能否按期完成。&#x27;;}else if(s.status===&#x27;即将逾期&#x27;){text=region+&#x27;有 &#x27;+soon+&#x27; 项事项将在 &#x27;+threshold+&#x27; 个工作日内到期，建议提前提醒当前办理负责人推进办理。&#x27;;}else if(s.status===&#x27;正常办理&#x27;){text=region+&#x27;有 &#x27;+normal+&#x27; 项事项正常办理，剩余办理时间均超过 &#x27;+threshold+&#x27; 个工作日。&#x27;;}else{const parts=[overdue?&#x27;已逾期 &#x27;+overdue+&#x27; 项&#x27;:&#x27;&#x27;,today?&#x27;今日到期 &#x27;+today+&#x27; 项&#x27;:&#x27;&#x27;,soon?&#x27;即将逾期 &#x27;+soon+&#x27; 项&#x27;:&#x27;&#x27;].filter(Boolean);text=parts.length?region+&#x27;共有 &#x27;+(overdue+today+soon)+&#x27; 项事项需要关注，其中&#x27;+parts.join(&#x27;、&#x27;)+&#x27;。&#x27;:region+&#x27;当前未发现逾期或到期风险事项。&#x27;;if(overdue||today)text+=&#x27;建议优先跟进&#x27;+[overdue?&#x27;已逾期&#x27;:&#x27;&#x27;,today?&#x27;今日到期&#x27;:&#x27;&#x27;].filter(Boolean).join(&#x27;和&#x27;)+&#x27;事项。&#x27;;else if(soon)text+=&#x27;建议提前联系当前办理负责人，推动按期完成。&#x27;;}if(s.search)text=&#x27;按事项名称“&#x27;+s.search+&#x27;”筛选后，&#x27;+text;if(all.length)text+=&#x27;相关事项已列在下方。&#x27;;summary.textContent=text;}
+const base=data.filter(x=&gt;(!s.dept||x.dept===s.dept)&amp;&amp;x.name.includes(s.search));scope={...s};
+box.innerHTML=`&lt;div class=&quot;metrics&quot;&gt;${[[&#x27;已逾期&#x27;,&#x27;已逾期&#x27;],[&#x27;今日到期&#x27;,&#x27;今日到期&#x27;],[&#x27;即将逾期&#x27;,&#x27;即将逾期&#x27;]].map(([n,v])=&gt;`&lt;div class=&quot;metric&quot;&gt;&lt;span&gt;${n}&lt;/span&gt;&lt;b class=&quot;${v===&#x27;已逾期&#x27;?&#x27;red&#x27;:v?&#x27;amber&#x27;:&#x27;&#x27;}&quot;&gt;${base.filter(x=&gt;!v||status(x)===v).length}&lt;/b&gt;&lt;/div&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;div class=&quot;tools&quot;&gt;&lt;select aria-label=&quot;部门&quot; data-dept&gt;&lt;option value=&quot;&quot;&gt;全部部门&lt;/option&gt;${depts.map(d=&gt;`&lt;option ${d===s.dept?&#x27;selected&#x27;:&#x27;&#x27;}&gt;${esc(d)}&lt;/option&gt;`).join(&#x27;&#x27;)}&lt;/select&gt;&lt;select aria-label=&quot;风险状态&quot; data-risk&gt;&lt;option value=&quot;&quot;&gt;全部状态&lt;/option&gt;${[...new Set([&#x27;逾期及到期&#x27;,&#x27;到期事项&#x27;,&#x27;已逾期&#x27;,&#x27;今日到期&#x27;,&#x27;即将逾期&#x27;,&#x27;正常办理&#x27;,...(s.status?[s.status]:[])])].map(v=&gt;`&lt;option ${v===s.status?&#x27;selected&#x27;:&#x27;&#x27;}&gt;${v}&lt;/option&gt;`).join(&#x27;&#x27;)}&lt;/select&gt;&lt;input type=&quot;search&quot; data-search aria-label=&quot;事项名称&quot; placeholder=&quot;搜索事项名称&quot; value=&quot;${esc(s.search)}&quot;&gt;&lt;button data-reset&gt;重置&lt;/button&gt;&lt;button class=&quot;primary&quot; data-send ${selected.size?&#x27;&#x27;:&#x27;disabled&#x27;}&gt;发送提醒${selected.size?&#x27;（&#x27;+selected.size+&#x27;）&#x27;:&#x27;&#x27;}&lt;/button&gt;&lt;button data-reminder-records&gt;查看提醒记录&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;tablewrap&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;&lt;input type=&quot;checkbox&quot; data-all aria-label=&quot;选择本页风险事项&quot; ${rows.some(eligible)?&#x27;&#x27;:&#x27;disabled&#x27;}&gt;&lt;/th&gt;&lt;th&gt;事项 / 部门&lt;/th&gt;&lt;th&gt;当前节点&lt;/th&gt;&lt;th&gt;风险状态&lt;/th&gt;&lt;th&gt;操作&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;${rows.length?rows.map(x=&gt;`&lt;tr&gt;&lt;td&gt;&lt;input type=&quot;checkbox&quot; data-id=&quot;${x.id}&quot; aria-label=&quot;选择${esc(x.name)}&quot; ${eligible(x)?&#x27;&#x27;:&#x27;disabled&#x27;} ${selected.has(x.id)?&#x27;checked&#x27;:&#x27;&#x27;}&gt;&lt;/td&gt;&lt;td&gt;${esc(x.name)}&lt;div class=&quot;muted&quot;&gt;${esc(x.dept)}&lt;/div&gt;&lt;/td&gt;&lt;td&gt;${esc(x.node)}&lt;/td&gt;&lt;td class=&quot;risk ${color(x)}&quot;&gt;${status(x)}&lt;div class=&quot;muted&quot;&gt;${desc(x)}&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&lt;button class=&quot;link&quot; data-detail=&quot;${x.id}&quot; aria-expanded=&quot;${expanded.has(x.id)}&quot;&gt;${expanded.has(x.id)?&#x27;收起详情&#x27;:&#x27;详情&#x27;}&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;${expanded.has(x.id)?`&lt;tr class=&quot;expanded-row&quot;&gt;&lt;td colspan=&quot;5&quot;&gt;&lt;div class=&quot;inline-detail&quot;&gt;&lt;dl&gt;${[[&#x27;事项类型&#x27;,x.type],[&#x27;开始申报日期&#x27;,x.start],[&#x27;结束申报日期&#x27;,x.end],[&#x27;完成期限&#x27;,x.limit+&#x27; 个工作日&#x27;],[&#x27;已结束申报天数&#x27;,x.elapsed===null?&#x27;待补充&#x27;:x.elapsed+&#x27; 个工作日&#x27;]].map(([k,v])=&gt;`&lt;div&gt;&lt;dt&gt;${k}&lt;/dt&gt;&lt;dd&gt;${esc(v)}&lt;/dd&gt;&lt;/div&gt;`).join(&#x27;&#x27;)}&lt;/dl&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;`:&#x27;&#x27;}`).join(&#x27;&#x27;):&#x27;&lt;tr&gt;&lt;td colspan=&quot;5&quot;&gt;暂无符合条件的事项，可调整筛选条件。&lt;/td&gt;&lt;/tr&gt;&#x27;}&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;div class=&quot;foot&quot;&gt;&lt;span class=&quot;muted&quot;&gt;共 ${all.length} 项 · 第 ${page}/${pages} 页&lt;/span&gt;&lt;div class=&quot;row&quot;&gt;&lt;button data-prev ${page===1?&#x27;disabled&#x27;:&#x27;&#x27;}&gt;上一页&lt;/button&gt;&lt;button data-next ${page===pages?&#x27;disabled&#x27;:&#x27;&#x27;}&gt;下一页&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;`;
+const one=q=&gt;box.querySelector(q);const reset=()=&gt;{page=1;selected.clear();render()};
+one(&#x27;[data-dept]&#x27;).onchange=e=&gt;{s.dept=e.target.value;reset()};one(&#x27;[data-risk]&#x27;).onchange=e=&gt;{s.status=e.target.value;reset()};one(&#x27;[data-search]&#x27;).onchange=e=&gt;{s.search=e.target.value.trim();reset()};one(&#x27;[data-reset]&#x27;).onclick=()=&gt;{s.dept=s.status=s.search=&#x27;&#x27;;reset()};one(&#x27;[data-prev]&#x27;).onclick=()=&gt;{page--;render()};one(&#x27;[data-next]&#x27;).onclick=()=&gt;{page++;render()};
+box.querySelectorAll(&#x27;[data-id]&#x27;).forEach(b=&gt;b.onchange=()=&gt;{b.checked?selected.add(+b.dataset.id):selected.delete(+b.dataset.id);render()});const can=rows.filter(eligible),n=can.filter(x=&gt;selected.has(x.id)).length;one(&#x27;[data-all]&#x27;).checked=can.length&gt;0&amp;&amp;n===can.length;one(&#x27;[data-all]&#x27;).indeterminate=n&gt;0&amp;&amp;n&lt;can.length;one(&#x27;[data-all]&#x27;).onchange=e=&gt;{can.forEach(x=&gt;e.target.checked?selected.add(x.id):selected.delete(x.id));render()};
+box.querySelectorAll(&#x27;[data-detail]&#x27;).forEach(b=&gt;b.onclick=()=&gt;{const id=+b.dataset.detail;expanded.has(id)?expanded.delete(id):expanded.add(id);render();box.querySelector(&#x27;[data-detail=&quot;&#x27;+id+&#x27;&quot;]&#x27;)?.focus({preventScroll:true})});
+one(&#x27;[data-reminder-records]&#x27;).onclick=()=&gt;{ask(&#x27;查看提醒记录&#x27;);requestAnimationFrame(()=&gt;current?.scrollIntoView({behavior:window.matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches?&#x27;instant&#x27;:&#x27;smooth&#x27;,block:&#x27;start&#x27;}))};
+one(&#x27;[data-send]&#x27;).onclick=()=&gt;{const batch=data.filter(x=&gt;selected.has(x.id)&amp;&amp;eligible(x));confirmReminder(batch);selected.clear();render()};
+}render();}
+function confirmReminder(batch){const a=message(&#x27;提醒所选 &#x27;+batch.length+&#x27; 项事项的负责人&#x27;);requestAnimationFrame(()=&gt;{a.previousElementSibling.scrollIntoView({behavior:window.matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches?&#x27;instant&#x27;:&#x27;smooth&#x27;,block:&#x27;start&#x27;})});if(!batch.length){a.insertAdjacentHTML(&#x27;beforeend&#x27;,&#x27;&lt;p&gt;当前范围没有可提醒的风险事项。&lt;/p&gt;&#x27;);return}pending={batch,a};a.insertAdjacentHTML(&#x27;beforeend&#x27;,`&lt;p&gt;将通过&lt;strong&gt;京办和亦城数智人&lt;/strong&gt;，向所选 &lt;strong&gt;${batch.length} 项事项&lt;/strong&gt;的当前办理负责人发送消息提醒。&lt;/p&gt;&lt;details open class=&quot;reminder-scope&quot;&gt;&lt;summary&gt;核对提醒范围&lt;/summary&gt;${batch.map(x=&gt;&#x27;&lt;div class=&quot;reminder-scope-item&quot;&gt;&lt;div class=&quot;reminder-item-name&quot;&gt;&#x27;+esc(x.name)+&#x27;&lt;/div&gt;&lt;div class=&quot;reminder-item-meta&quot;&gt;&lt;div class=&quot;reminder-item-risk &#x27;+color(x)+&#x27;&quot;&gt;风险状态：&lt;strong&gt;&#x27;+esc(status(x))+&#x27;&lt;/strong&gt; · &#x27;+esc(x.elapsed===null?&#x27;计时数据待补充&#x27;:x.elapsed&gt;x.limit?&#x27;逾期 &#x27;+(x.elapsed-x.limit)+&#x27; 个工作日&#x27;:&#x27;剩余 &#x27;+(x.limit-x.elapsed)+&#x27; 个工作日&#x27;)+&#x27;&lt;/div&gt;&lt;div class=&quot;reminder-item-dept&quot;&gt;所属部门：&#x27;+esc(x.dept)+&#x27;&lt;/div&gt;&lt;div class=&quot;reminder-item-owner&quot;&gt;当前办理负责人：&lt;strong&gt;&#x27;+esc(x.ownerName||&#x27;待补充&#x27;)+&#x27;&lt;/strong&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&#x27;).join(&#x27;&#x27;)}&lt;/details&gt;&lt;div class=&quot;row&quot;&gt;&lt;button class=&quot;primary&quot; data-confirm&gt;确认发送&lt;/button&gt;&lt;button data-cancel&gt;取消&lt;/button&gt;&lt;/div&gt;`);a.querySelector(&#x27;[data-confirm]&#x27;).onclick=send;a.querySelector(&#x27;[data-cancel]&#x27;).onclick=()=&gt;{pending=null;a.querySelector(&#x27;.row&#x27;).remove();a.insertAdjacentHTML(&#x27;beforeend&#x27;,&#x27;&lt;p&gt;已取消，未发送提醒。&lt;/p&gt;&#x27;)};}
+function send(){if(!pending)return;const {batch,a}=pending;pending=null;const stamp=new Date().toLocaleString(&#x27;sv-SE&#x27;,{timeZone:&#x27;Asia/Shanghai&#x27;}).slice(0,16);let added=0;for(const x of batch){const to=x.ownerName||&#x27;待补充&#x27;;if(records.some(r=&gt;r.name===x.name&amp;&amp;r.to===to&amp;&amp;r.time.slice(0,10)===stamp.slice(0,10)&amp;&amp;r.result===&#x27;成功&#x27;))continue;records.unshift({time:stamp,type:&#x27;手动提醒&#x27;,name:x.name,dept:x.dept,to,result:&#x27;失败&#x27;});added++}a.querySelector(&#x27;.row&#x27;).remove();a.insertAdjacentHTML(&#x27;beforeend&#x27;,`&lt;p&gt;发送结果：成功 0 条，失败 ${added} 条，去重跳过 ${batch.length-added} 条。失败原因：尚未接入发送服务。&lt;/p&gt;`);}
+function logs(a){a.insertAdjacentHTML(&#x27;beforeend&#x27;,&#x27;&lt;p&gt;以下为提醒发送记录，可按事项、提醒类型和发送日期查询。&lt;/p&gt;&#x27;);const box=document.createElement(&#x27;div&#x27;);box.className=&#x27;result&#x27;;a.append(box);box.innerHTML=&#x27;&lt;div class=&quot;resulthead&quot;&gt;&lt;h3&gt;发送记录&lt;/h3&gt;&lt;/div&gt;&lt;div class=&quot;tools&quot;&gt;&lt;input type=&quot;search&quot; aria-label=&quot;记录事项名称&quot; placeholder=&quot;事项名称&quot; data-name&gt;&lt;select aria-label=&quot;提醒类型&quot; data-type&gt;&lt;option value=&quot;&quot;&gt;全部类型&lt;/option&gt;&lt;option&gt;每日提醒&lt;/option&gt;&lt;option&gt;手动提醒&lt;/option&gt;&lt;/select&gt;&lt;label class=&quot;muted&quot;&gt;从 &lt;input type=&quot;date&quot; data-start aria-label=&quot;开始日期&quot;&gt;&lt;/label&gt;&lt;label class=&quot;muted&quot;&gt;至 &lt;input type=&quot;date&quot; data-end aria-label=&quot;结束日期&quot;&gt;&lt;/label&gt;&lt;button data-reset&gt;重置&lt;/button&gt;&lt;/div&gt;&lt;div data-body&gt;&lt;/div&gt;&#x27;;let p=1;const get=s=&gt;box.querySelector(s);function draw(){const start=get(&#x27;[data-start]&#x27;).value,end=get(&#x27;[data-end]&#x27;).value;if(start&amp;&amp;end&amp;&amp;start&gt;end){get(&#x27;[data-body]&#x27;).innerHTML=&#x27;&lt;p class=&quot;notice&quot; role=&quot;alert&quot;&gt;开始日期不能晚于结束日期。&lt;/p&gt;&#x27;;return}const r=records.filter(r=&gt;r.name.includes(get(&#x27;[data-name]&#x27;).value)&amp;&amp;(!get(&#x27;[data-type]&#x27;).value||r.type===get(&#x27;[data-type]&#x27;).value)&amp;&amp;(!start||r.time.slice(0,10)&gt;=start)&amp;&amp;(!end||r.time.slice(0,10)&lt;=end));const pages=Math.max(1,Math.ceil(r.length/8));p=Math.min(p,pages);get(&#x27;[data-body]&#x27;).innerHTML=`&lt;div class=&quot;tablewrap&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;${[&#x27;发送时间&#x27;,&#x27;事项名称 / 部门&#x27;,&#x27;提醒类型&#x27;,&#x27;接收对象&#x27;,&#x27;发送结果&#x27;].map(x=&gt;&#x27;&lt;th&gt;&#x27;+x+&#x27;&lt;/th&gt;&#x27;).join(&#x27;&#x27;)}&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;${r.slice((p-1)*8,p*8).map(x=&gt;`&lt;tr&gt;&lt;td&gt;${x.time}&lt;/td&gt;&lt;td&gt;${esc(x.name)}&lt;div class=&quot;muted&quot;&gt;${esc(x.dept)}&lt;/div&gt;&lt;/td&gt;&lt;td&gt;${x.type}&lt;/td&gt;&lt;td&gt;${esc(x.to)}&lt;/td&gt;&lt;td class=&quot;${x.result===&#x27;失败&#x27;?&#x27;red&#x27;:&#x27;green&#x27;}&quot;&gt;${x.result}&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;)||&#x27;&lt;tr&gt;&lt;td colspan=&quot;5&quot;&gt;暂无符合条件的发送记录。&lt;/td&gt;&lt;/tr&gt;&#x27;}&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;div class=&quot;foot&quot;&gt;&lt;span class=&quot;muted&quot;&gt;共 ${r.length} 条 · 第 ${p}/${pages} 页&lt;/span&gt;&lt;div class=&quot;row&quot;&gt;&lt;button data-prev ${p===1?&#x27;disabled&#x27;:&#x27;&#x27;}&gt;上一页&lt;/button&gt;&lt;button data-next ${p===pages?&#x27;disabled&#x27;:&#x27;&#x27;}&gt;下一页&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;`;get(&#x27;[data-prev]&#x27;).onclick=()=&gt;{p--;draw()};get(&#x27;[data-next]&#x27;).onclick=()=&gt;{p++;draw()}}box.querySelectorAll(&#x27;input,select&#x27;).forEach(x=&gt;x.oninput=()=&gt;{p=1;draw()});get(&#x27;[data-reset]&#x27;).onclick=()=&gt;{box.querySelectorAll(&#x27;input,select&#x27;).forEach(x=&gt;x.value=&#x27;&#x27;);p=1;draw()};draw();}
+function parseQuery(q){
+ if(/全部部门|各部门|所有部门|重置/.test(q))scope={dept:&#x27;&#x27;,status:&#x27;&#x27;,search:&#x27;&#x27;};
+ const dept=depts.find(d=&gt;q.includes(d)||q.includes(d.replace(/产业局$|局$|部$/,&#x27;&#x27;)));
+ if(dept)scope.dept=dept;
+ const states=new Set();let rest=q.replace(/即将逾期|即将到期|快到期|临近到期/g,()=&gt;{states.add(&#x27;即将逾期&#x27;);return &#x27;&#x27;}).replace(/今日到期|今天到期|当天到期/g,()=&gt;{states.add(&#x27;今日到期&#x27;);return &#x27;&#x27;}).replace(/已逾期|已经逾期|超期/g,()=&gt;{states.add(&#x27;已逾期&#x27;);return &#x27;&#x27;}).replace(/正常办理|正常事项/g,()=&gt;{states.add(&#x27;正常办理&#x27;);return &#x27;&#x27;});
+ if(/逾期/.test(rest)&amp;&amp;!/监测/.test(rest))states.add(&#x27;已逾期&#x27;);
+ if(/到期/.test(rest)){states.add(&#x27;今日到期&#x27;);states.add(&#x27;即将逾期&#x27;)}
+ if(states.size===3&amp;&amp;[&#x27;已逾期&#x27;,&#x27;今日到期&#x27;,&#x27;即将逾期&#x27;].every(x=&gt;states.has(x)))scope.status=&#x27;逾期及到期&#x27;;
+ else if(states.size===2&amp;&amp;states.has(&#x27;今日到期&#x27;)&amp;&amp;states.has(&#x27;即将逾期&#x27;))scope.status=&#x27;到期事项&#x27;;
+ else if(states.size)scope.status=[...states].join(&#x27;、&#x27;);
+ else if(/全部状态|所有状态|全部事项|所有事项|重置/.test(q))scope.status=&#x27;&#x27;;
+ const quoted=q.match(/[“「&quot;]([^”」&quot;]+)[”」&quot;]/);
+ const keyword=q.match(/(?:搜索|查找|名称包含|关键词[为是：:]?)\s*(.+?)(?:的事项|事项|有哪些|的情况|情况|[？?。]|$)/);
+ const exact=data.find(x=&gt;q.includes(x.name));
+ if(quoted)scope.search=quoted[1];else if(exact)scope.search=exact.name;else if(keyword)scope.search=keyword[1].trim();
+ else if(dept||states.size||/全部|所有|重置/.test(q))scope.search=&#x27;&#x27;;
+ return !!(dept||states.size||quoted||keyword||exact||/事项|部门|全部|所有|重置|监测|筛选/.test(q));
+}
+function ask(q){q=q.replace(/@事项逾期监测\s*/g,&#x27;&#x27;).trim();if(!q)return;
+ if(/^(确认|确认发送)[。！!？?]?$/.test(q)&amp;&amp;pending){send();return}
+ if(/^(取消|取消发送)[。！!？?]?$/.test(q)&amp;&amp;pending){pending.a.querySelector(&#x27;[data-cancel]&#x27;)?.click();return}
+ if(/提醒|催办/.test(q)&amp;&amp;!/(记录|配置|提前|时间|怎么|如何)/.test(q)){parseQuery(q);confirmReminder(list(scope).filter(eligible));return}
+ const previousPage=lastPage;const a=message(q);
+ if(/发送记录|提醒记录/.test(q)){logs(a);const box=a.querySelector(&#x27;.result&#x27;);const type=q.includes(&#x27;手动&#x27;)?&#x27;手动提醒&#x27;:q.includes(&#x27;每日&#x27;)?&#x27;每日提醒&#x27;:&#x27;&#x27;;if(type){box.querySelector(&#x27;[data-type]&#x27;).value=type;box.querySelector(&#x27;[data-type]&#x27;).dispatchEvent(new Event(&#x27;input&#x27;))}return}
+ if(/配置|监测时间|提前\s*\d|关闭.*监测|启用.*监测/.test(q)){a.insertAdjacentHTML(&#x27;beforeend&#x27;,&#x27;&lt;p&gt;可查询事项办理情况、查看详情，或向当前办理负责人发送提醒。&lt;/p&gt;&#x27;);return}
+ if(/下一页|上一页|第\s*\d+\s*页/.test(q)){const page=q.includes(&#x27;下一页&#x27;)?previousPage+1:q.includes(&#x27;上一页&#x27;)?previousPage-1:Number(q.match(/第\s*(\d+)\s*页/)[1]);a.insertAdjacentHTML(&#x27;beforeend&#x27;,&#x27;&lt;p data-query-summary&gt;&lt;/p&gt;&#x27;);results(a,page);return}
+ const detail=q.match(/第\s*(\d+)\s*(?:项|条).*?(?:详情|详细|信息)/);
+ if(detail){const x=list(scope)[(previousPage-1)*8+Number(detail[1])-1];if(!x||Number(detail[1])&lt;1||Number(detail[1])&gt;8){a.insertAdjacentHTML(&#x27;beforeend&#x27;,&#x27;&lt;p&gt;当前页没有对应事项，请使用当前页的事项序号或完整名称查询。&lt;/p&gt;&#x27;);return}scope.search=x.name;a.insertAdjacentHTML(&#x27;beforeend&#x27;,&#x27;&lt;p data-query-summary&gt;&lt;/p&gt;&#x27;);results(a);a.querySelector(&#x27;[data-detail]&#x27;)?.click();return}
+ if(!parseQuery(q)){a.insertAdjacentHTML(&#x27;beforeend&#x27;,&#x27;&lt;p&gt;我可以查询事项的逾期和到期情况，也可以查看详情、发送提醒和查询发送记录。你可以问“商务金融局已逾期的事项有哪些？”、“搜索人才年金”或“查看发送记录”。&lt;/p&gt;&#x27;);return}
+ a.insertAdjacentHTML(&#x27;beforeend&#x27;,&#x27;&lt;p data-query-summary&gt;&lt;/p&gt;&#x27;);results(a);if(/详情|详细信息/.test(q)&amp;&amp;scope.search&amp;&amp;list(scope).length===1)a.querySelector(&#x27;[data-detail]&#x27;)?.click();
+}
+function submitMessage(){const input=$(&#x27;#oc-input&#x27;),q=input.value.trim();if(!q){input.focus();return}ask(q);input.value=&#x27;&#x27;;requestAnimationFrame(()=&gt;{current?.scrollIntoView({behavior:window.matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches?&#x27;instant&#x27;:&#x27;smooth&#x27;,block:&#x27;start&#x27;});input.focus({preventScroll:true})});}
+$(&#x27;#oc-send&#x27;).addEventListener(&#x27;click&#x27;,submitMessage);
+$(&#x27;#oc-input&#x27;).addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;Enter&#x27;&amp;&amp;!e.shiftKey&amp;&amp;!e.isComposing&amp;&amp;e.keyCode!==229){e.preventDefault();submitMessage()}});
+$(&#x27;#oc-new&#x27;).onclick=()=&gt;{thread.replaceChildren();current=null;pending=null;scope={dept:&#x27;&#x27;,status:&#x27;&#x27;,search:&#x27;&#x27;};ask(&#x27;查看各部门事项逾期和到期情况&#x27;)};ask(&#x27;查看各部门事项逾期和到期情况&#x27;);
+})();
+&lt;/script&gt;
+
+&lt;script&gt;
+(() =&gt; {
+  let positioningReady = window.FloatingUIDOM
+    ? Promise.resolve(window.FloatingUIDOM)
+    : null;
+  const loadScript = (src) =&gt; new Promise((resolve, reject) =&gt; {
+    const script = document.createElement(&quot;script&quot;);
+    script.src = src;
+    script.onload = resolve;
+    script.onerror = () =&gt; {
+      script.remove();
+      reject(new Error(&quot;Could not load tooltip positioning&quot;));
+    };
+    document.head.appendChild(script);
+  });
+  const loadPositioning = async () =&gt; {
+    const domUrl = &quot;https://unpkg.com/@floating-ui/dom@1.7.4/dist/floating-ui.dom.umd.min.js&quot;;
+    const preload = document.createElement(&quot;link&quot;);
+    preload.rel = &quot;preload&quot;;
+    preload.as = &quot;script&quot;;
+    preload.href = domUrl;
+    document.head.appendChild(preload);
+    try {
+      if (window.FloatingUICore == null) {
+        await loadScript(&quot;https://unpkg.com/@floating-ui/core@1.7.3/dist/floating-ui.core.umd.min.js&quot;);
+      }
+      await loadScript(domUrl);
+      return window.FloatingUIDOM;
+    } finally {
+      preload.remove();
+    }
+  };
+  const getPositioning = () =&gt; positioningReady ??= loadPositioning().catch((error) =&gt; {
+    positioningReady = null;
+    throw error;
+  });
+  const tooltipPlacements = new Set([&quot;top&quot;, &quot;right&quot;, &quot;bottom&quot;, &quot;left&quot;]);
+  const tooltipId = `codex-visualization-tooltip-${
+    window.crypto?.randomUUID?.() ?? Date.now().toString(36)
+  }`;
+  const tooltipGap = 5;
+  let activeTrigger = null;
+  let tooltip = null;
+  let autoUpdateCleanup = null;
+  let positionRequest = 0;
+  let lastPointerWasTouch = false;
+  let pinnedByTouch = false;
+
+  const getTrigger = (event) =&gt; {
+    for (const target of event.composedPath()) {
+      if (target?.nodeType === Node.ELEMENT_NODE) {
+        const trigger = target.closest(&quot;[data-tooltip]&quot;);
+        if (trigger) return trigger;
+      }
+    }
+    return null;
+  };
+  const containsTarget = (trigger, target) =&gt;
+    target?.nodeType != null &amp;&amp; trigger.contains(target);
+  const getContent = (trigger) =&gt;
+    trigger.getAttribute(&quot;data-tooltip&quot;)?.trim() ?? &quot;&quot;;
+  const getPlacement = (trigger) =&gt; {
+    const placement = trigger.getAttribute(&quot;data-tooltip-placement&quot;);
+    return tooltipPlacements.has(placement) ? placement : &quot;top&quot;;
+  };
+  const getTooltip = () =&gt; {
+    if (tooltip == null) {
+      tooltip = document.createElement(&quot;div&quot;);
+      tooltip.id = tooltipId;
+      tooltip.className = &quot;tooltip&quot;;
+      tooltip.setAttribute(&quot;role&quot;, &quot;tooltip&quot;);
+    }
+    return tooltip;
+  };
+  const setDescribedBy = (trigger, described) =&gt; {
+    const ids = new Set(
+      (trigger.getAttribute(&quot;aria-describedby&quot;) ?? &quot;&quot;)
+        .split(/\s+/)
+        .filter(Boolean),
+    );
+    if (described) {
+      ids.add(tooltipId);
+    } else {
+      ids.delete(tooltipId);
+    }
+    if (ids.size === 0) {
+      trigger.removeAttribute(&quot;aria-describedby&quot;);
+    } else {
+      trigger.setAttribute(&quot;aria-describedby&quot;, [...ids].join(&quot; &quot;));
+    }
+  };
+  const closeTooltip = () =&gt; {
+    pinnedByTouch = false;
+    positionRequest += 1;
+    autoUpdateCleanup?.();
+    autoUpdateCleanup = null;
+    if (activeTrigger == null) {
+      return;
+    }
+    setDescribedBy(activeTrigger, false);
+    activeTrigger = null;
+    tooltip?.remove();
+  };
+  const updatePosition = (trigger, floating, { computePosition, flip, offset, shift, size }) =&gt; {
+    const request = ++positionRequest;
+    void computePosition(trigger, floating, {
+      middleware: [
+        offset(tooltipGap),
+        flip({ padding: tooltipGap }),
+        shift({ padding: tooltipGap }),
+        size({
+          padding: tooltipGap,
+          apply({ availableHeight, availableWidth, elements }) {
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-width&quot;,
+              `${Math.max(0, availableWidth)}px`,
+            );
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-height&quot;,
+              `${Math.max(0, availableHeight)}px`,
+            );
+          },
+        }),
+      ],
+      placement: getPlacement(trigger),
+      strategy: &quot;fixed&quot;,
+    })
+      .then(({ x, y }) =&gt; {
+        if (activeTrigger !== trigger || request !== positionRequest) {
+          return;
+        }
+        const scale = window.devicePixelRatio || 1;
+        floating.style.transform = `translate(${Math.round(x * scale) / scale}px, ${Math.round(y * scale) / scale}px)`;
+        floating.style.visibility = &quot;visible&quot;;
+      })
+      .catch(() =&gt; {
+        if (activeTrigger === trigger &amp;&amp; request === positionRequest) {
+          closeTooltip();
+        }
+      });
+  };
+  const openTooltip = (trigger) =&gt; {
+    const content = getContent(trigger);
+    if (!trigger.isConnected || content.length === 0) {
+      return;
+    }
+    if (activeTrigger === trigger) {
+      return;
+    }
+    closeTooltip();
+    const floating = getTooltip();
+    floating.textContent = content;
+    floating.style.visibility = &quot;hidden&quot;;
+    floating.style.transform = &quot;translate(0, 0)&quot;;
+    document.body.appendChild(floating);
+    activeTrigger = trigger;
+    setDescribedBy(trigger, true);
+    const request = positionRequest;
+    void getPositioning().then((positioning) =&gt; {
+      if (request !== positionRequest || !trigger.isConnected) return;
+      autoUpdateCleanup = positioning.autoUpdate(trigger, floating, () =&gt; {
+        updatePosition(trigger, floating, positioning);
+      });
+    }).catch(() =&gt; {
+      if (request === positionRequest) closeTooltip();
+    });
+  };
+  const handlePointerOpen = (event) =&gt; {
+    if (event.pointerType === &quot;touch&quot;) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    openTooltip(trigger);
+  };
+  const handlePointer = (event) =&gt; {
+    lastPointerWasTouch =
+      event.type === &quot;pointerdown&quot; &amp;&amp; event.pointerType === &quot;touch&quot;;
+  };
+  const handleTouchClick = (event) =&gt; {
+    const isTouch = event.pointerType === &quot;touch&quot; || lastPointerWasTouch;
+    lastPointerWasTouch = false;
+    if (!isTouch || event.detail === 0) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (
+      trigger == null ||
+      !trigger.isConnected ||
+      getContent(trigger).length === 0 ||
+      (pinnedByTouch &amp;&amp; activeTrigger === trigger)
+    ) {
+      if (pinnedByTouch) {
+        closeTooltip();
+      }
+      return;
+    }
+    openTooltip(trigger);
+    pinnedByTouch = activeTrigger === trigger;
+    window.setTimeout(() =&gt; {
+      if (activeTrigger === trigger &amp;&amp; !trigger.isConnected) {
+        closeTooltip();
+      }
+    }, 0);
+  };
+  const handleLeave = (event) =&gt; {
+    if (pinnedByTouch) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    if (activeTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handleFocusIn = (event) =&gt; {
+    const trigger = getTrigger(event);
+    if (trigger?.matches(&quot;:focus-visible&quot;)) {
+      openTooltip(trigger);
+    }
+  };
+  const handleKeyDown = (event) =&gt; {
+    if (event.key === &quot;Escape&quot;) {
+      closeTooltip();
+    }
+  };
+  const handleContextMenu = (event) =&gt; {
+    lastPointerWasTouch = false;
+    const trigger = getTrigger(event);
+    if (activeTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handlers = {
+    pointerover: handlePointerOpen,
+    pointerdown: handlePointer,
+    pointercancel: handlePointer,
+    click: handleTouchClick,
+    pointerout: handleLeave,
+    focusin: handleFocusIn,
+    focusout: handleLeave,
+    keydown: handleKeyDown,
+    contextmenu: handleContextMenu,
+  };
+  const roots = new Map();
+  const handledEvents = new WeakSet();
+  const handleEvent = (event) =&gt; {
+    if (handledEvents.has(event)) return;
+    handledEvents.add(event);
+    handlers[event.type](event);
+  };
+  // Pinned Plot versions center plain text on dots, even when it covers
+  // the whole mark. Match by position because Plot sorts dots by radius.
+  const placePointLabels = (group) =&gt; {
+    const dots = group.previousElementSibling;
+    if (
+      !dots?.matches(&#x27;g[aria-label=&quot;dot&quot;]&#x27;) ||
+      group.getAttribute(&quot;transform&quot;) !== dots.getAttribute(&quot;transform&quot;) ||
+      getComputedStyle(group).textAnchor !== &quot;middle&quot;
+    ) return;
+
+    const radii = new Map();
+    for (const dot of dots.querySelectorAll(&quot;circle&quot;)) {
+      const center = `translate(${dot.getAttribute(&quot;cx&quot;)},${dot.getAttribute(&quot;cy&quot;)})`;
+      radii.set(center, Math.max(radii.get(center) ?? 0, dot.r.baseVal.value));
+    }
+    // Plot uses 0.32em for a single, vertically centered line. Keep other
+    // alignments and labels that fit, and measure all labels before moving any.
+    const offsets = [];
+    for (const label of group.querySelectorAll(&#x27;text[y=&quot;0.32em&quot;]:not([dy])&#x27;)) {
+      const r = radii.get(label.getAttribute(&quot;transform&quot;));
+      if (!r) continue;
+      const box = label.getBBox();
+      if (!box.width || Math.hypot(box.width, box.height) &lt;= 2 * r) continue;
+      const clearance = r + 3;
+      const y = label.transform.baseVal.getItem(0).matrix.f;
+      const top = y &gt;= clearance + box.height
+        ? -clearance - box.height
+        : clearance;
+      offsets.push([label, top - box.y]);
+    }
+    for (const [label, offset] of offsets) {
+      label.setAttribute(&quot;dy&quot;, offset);
+      label.classList.add(&quot;viz-point-label&quot;);
+    }
+  };
+  const discover = (element) =&gt; {
+    if (element.shadowRoot) listen(element.shadowRoot);
+    if (element.hasAttribute(&quot;data-plot-auto-ink&quot;)) placePointLabels(element);
+    // A guide alone identifies the selected value on a single trend line.
+    if (element.matches(&#x27;g[aria-label=&quot;line&quot;] &gt; path:only-child&#x27;)) {
+      const plot = element.parentElement.parentElement;
+      if (
+        plot?.querySelector(&#x27;:scope &gt; g[aria-label=&quot;dot&quot;]&#x27;) &amp;&amp;
+        plot.querySelectorAll(&#x27;:scope &gt; g:is([aria-label=&quot;line&quot;], [aria-label=&quot;area&quot;])&#x27;)
+          .length === 1
+      ) plot.classList.add(&quot;viz-scatter-trend&quot;);
+    }
+    if (element.matches(&#x27;.viz-scatter-trend &gt; g &gt; line[data-plot-highlight=&quot;guide&quot;]&#x27;)) {
+      // Paint the guide behind the dots so it doesn&#x27;t bisect them.
+      const group = element.parentElement;
+      const dots = group.parentElement.querySelector(&#x27;:scope &gt; g[aria-label=&quot;dot&quot;]&#x27;);
+      if (dots?.compareDocumentPosition(group) &amp; Node.DOCUMENT_POSITION_FOLLOWING) {
+        dots.before(group);
+      }
+    }
+    if (!positioningReady &amp;&amp; element.hasAttribute(&quot;data-tooltip&quot;)) {
+      // Start loading before the first hover. openTooltip retries on failure.
+      void getPositioning().catch(() =&gt; {});
+    }
+  };
+  const discoverRoots = (node) =&gt; {
+    if (node.nodeType === Node.ELEMENT_NODE) discover(node);
+    for (const element of node.querySelectorAll(&quot;*&quot;)) discover(element);
+  };
+  const listen = (root) =&gt; {
+    if (roots.has(root)) return;
+    for (const type of Object.keys(handlers)) root.addEventListener(type, handleEvent);
+    const observer = new window.MutationObserver((records) =&gt; {
+      for (const { type, target, addedNodes } of records) {
+        // A filter can change a metric while its Info button keeps focus.
+        if (type === &quot;attributes&quot; &amp;&amp; target === activeTrigger) {
+          const content = getContent(activeTrigger);
+          if (content) getTooltip().textContent = content;
+          else closeTooltip();
+        }
+        for (const node of addedNodes) {
+          if (node.nodeType === Node.ELEMENT_NODE) discoverRoots(node);
+        }
+      }
+      for (const [root, cleanup] of roots) {
+        if (root.host &amp;&amp; !root.host.isConnected) {
+          cleanup();
+          roots.delete(root);
+        }
+      }
+      if (activeTrigger &amp;&amp; !activeTrigger.isConnected) closeTooltip();
+    });
+    observer.observe(root, { childList: true, subtree: true, attributeFilter: [&quot;data-tooltip&quot;] });
+    roots.set(root, () =&gt; {
+      observer.disconnect();
+      for (const type of Object.keys(handlers)) root.removeEventListener(type, handleEvent);
+    });
+    discoverRoots(root);
+  };
+  const destroy = () =&gt; {
+    closeTooltip();
+    lastPointerWasTouch = false;
+    for (const cleanup of roots.values()) cleanup();
+    roots.clear();
+    tooltip = null;
+  };
+
+  // Events between children of one shadow root never reach the document.
+  listen(document);
+  // Back/forward cache restores this same document with its current listeners.
+  window.addEventListener(&quot;pagehide&quot;, (event) =&gt; {
+    if (!event.persisted) destroy();
+  });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-tabs&quot;&gt;
+(() =&gt; {
+  const selector = &#x27;.nav[role=&quot;tablist&quot;] [role=&quot;tab&quot;]&#x27;;
+  const disabled = &#x27;:disabled,[aria-disabled=&quot;true&quot;]&#x27;;
+  const selectTab = (selected) =&gt; {
+    const panelId = selected.getAttribute(&quot;aria-controls&quot;);
+    for (const tab of selected.closest(&#x27;[role=&quot;tablist&quot;]&#x27;).querySelectorAll(&#x27;[role=&quot;tab&quot;]&#x27;)) {
+      const active = tab === selected;
+      tab.classList.toggle(&quot;active&quot;, active);
+      tab.setAttribute(&quot;aria-selected&quot;, String(active));
+      const id = tab.getAttribute(&quot;aria-controls&quot;);
+      const panel = id &amp;&amp; document.getElementById(id);
+      if (panel != null) {
+        panel.hidden = id !== panelId;
+        if (!panel.hidden &amp;&amp; selected.id) {
+          panel.setAttribute(&quot;aria-labelledby&quot;, selected.id);
+        }
+      }
+    }
+  };
+  const interact = (event) =&gt; {
+    const tab = event.target?.closest?.(selector);
+    if (event.defaultPrevented || tab == null || tab.matches(disabled)) {
+      return;
+    }
+    if (event.type === &quot;click&quot;) {
+      selectTab(tab);
+      return;
+    }
+    const tabs = Array.from(
+      tab.closest(&#x27;[role=&quot;tablist&quot;]&#x27;).querySelectorAll(&#x27;[role=&quot;tab&quot;]&#x27;),
+    ).filter((candidate) =&gt; !candidate.matches(disabled));
+    const current = tabs.indexOf(tab);
+    let next;
+    if (event.key === &quot;ArrowRight&quot; || event.key === &quot;ArrowDown&quot;) {
+      next = (current + 1) % tabs.length;
+    } else if (event.key === &quot;ArrowLeft&quot; || event.key === &quot;ArrowUp&quot;) {
+      next = (current + tabs.length - 1) % tabs.length;
+    } else if (event.key === &quot;Home&quot;) {
+      next = 0;
+    } else if (event.key === &quot;End&quot;) {
+      next = tabs.length - 1;
+    } else {
+      return;
+    }
+    event.preventDefault();
+    tabs[next].focus();
+    selectTab(tabs[next]);
+  };
+
+  for (const list of document.querySelectorAll(&#x27;.nav[role=&quot;tablist&quot;]&#x27;)) {
+    const selected =
+      list.querySelector(&#x27;[role=&quot;tab&quot;][aria-selected=&quot;true&quot;]&#x27;) ??
+      list.querySelector(&#x27;[role=&quot;tab&quot;].active&#x27;) ??
+      list.querySelector(&#x27;[role=&quot;tab&quot;]&#x27;);
+    if (selected != null) {
+      selectTab(selected);
+    }
+  }
+  document.addEventListener(&quot;click&quot;, interact);
+  document.addEventListener(&quot;keydown&quot;, interact);
+  window.addEventListener(&quot;pagehide&quot;, (event) =&gt; {
+    if (event.persisted) return;
+    document.removeEventListener(&quot;click&quot;, interact);
+    document.removeEventListener(&quot;keydown&quot;, interact);
+  });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-carousel&quot;&gt;
+  (() =&gt; {
+    for (const root of document.querySelectorAll(&quot;.viz-carousel&quot;)) {
+      const panels = Array.from(
+        root.querySelectorAll(&quot;:scope &gt; [data-variant]&quot;),
+      );
+      if (panels.length === 0) {
+        continue;
+      }
+      root.setAttribute(&quot;role&quot;, &quot;group&quot;);
+      panels.forEach((panel, index) =&gt; {
+        panel.hidden = index !== 0;
+        panel.setAttribute(&quot;role&quot;, &quot;group&quot;);
+        if (!panel.hasAttribute(&quot;aria-label&quot;)) {
+          panel.setAttribute(&quot;aria-label&quot;, panel.dataset.variant);
+        }
+      });
+      root.dataset.activeVariant = panels[0].dataset.variant;
+      if (panels.length === 1) {
+        continue;
+      }
+
+      const controls = document.createElement(&quot;div&quot;);
+      controls.className = &quot;viz-carousel-controls&quot;;
+      // Portable copy of the settings dropdown&#x27;s legacy glyph; no 14px icon-package preset matches it.
+      // https://github.com/openai/openai/blob/master/codex/codex-apps/webview/src/icons/chevron.svg
+      controls.innerHTML = `
+      &lt;button type=&quot;button&quot; class=&quot;viz-carousel-previous cursor-interaction&quot;&gt;&lt;i data-lucide=&quot;chevron-left&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;details class=&quot;viz-carousel-picker&quot;&gt;
+        &lt;summary class=&quot;cursor-interaction&quot;&gt;
+          &lt;span class=&quot;viz-carousel-count tabular-nums&quot;&gt;&lt;/span&gt;
+          &lt;span class=&quot;viz-carousel-name&quot;&gt;&lt;/span&gt;
+          &lt;svg class=&quot;viz-carousel-caret&quot; width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 20 21&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
+            &lt;path d=&quot;M15.2793 7.71101C15.539 7.45131 15.961 7.45131 16.2207 7.71101C16.4804 7.97071 16.4804 8.39272 16.2207 8.65242L10.4707 14.4024C10.211 14.6621 9.78902 14.6621 9.52932 14.4024L3.77932 8.65242L3.69436 8.54792C3.52385 8.28979 3.55205 7.93828 3.77932 7.71101C4.00659 7.48374 4.3581 7.45554 4.61623 7.62605L4.72073 7.71101L10 12.9903L15.2793 7.71101Z&quot; fill=&quot;currentColor&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;0.6&quot; /&gt;
+          &lt;/svg&gt;
+        &lt;/summary&gt;
+        &lt;div class=&quot;viz-carousel-options&quot;&gt;&lt;/div&gt;
+      &lt;/details&gt;
+      &lt;button type=&quot;button&quot; class=&quot;viz-carousel-next cursor-interaction&quot;&gt;&lt;i data-lucide=&quot;chevron-right&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;`;
+      const previous = controls.querySelector(&quot;.viz-carousel-previous&quot;);
+      const next = controls.querySelector(&quot;.viz-carousel-next&quot;);
+      const picker = controls.querySelector(&quot;.viz-carousel-picker&quot;);
+      const summary = picker.querySelector(&quot;summary&quot;);
+      const count = controls.querySelector(&quot;.viz-carousel-count&quot;);
+      const name = controls.querySelector(&quot;.viz-carousel-name&quot;);
+      const options = controls.querySelector(&quot;.viz-carousel-options&quot;);
+      const status = document.createElement(&quot;span&quot;);
+      status.className = &quot;sr-only&quot;;
+      status.setAttribute(&quot;role&quot;, &quot;status&quot;);
+      status.setAttribute(&quot;aria-live&quot;, &quot;polite&quot;);
+      status.setAttribute(&quot;aria-atomic&quot;, &quot;true&quot;);
+      previous.setAttribute(
+        &quot;aria-label&quot;,
+        root.dataset.previousLabel ?? &quot;Previous variant&quot;,
+      );
+      next.setAttribute(&quot;aria-label&quot;, root.dataset.nextLabel ?? &quot;Next variant&quot;);
+
+      let active = 0;
+      let mousePointerId = null;
+      let summaryPointerHandled = false;
+      summary.addEventListener(&quot;pointerdown&quot;, (event) =&gt; {
+        summaryPointerHandled =
+          event.pointerType === &quot;mouse&quot; &amp;&amp; event.button === 0 &amp;&amp; !event.ctrlKey;
+        if (!summaryPointerHandled) {
+          return;
+        }
+        event.preventDefault();
+        summary.focus({ preventScroll: true });
+        picker.open = !picker.open;
+        mousePointerId = picker.open ? event.pointerId : null;
+      });
+      summary.addEventListener(&quot;click&quot;, (event) =&gt; {
+        if (summaryPointerHandled &amp;&amp; event.detail &gt; 0) {
+          event.preventDefault();
+        }
+      });
+      const choices = panels.map((panel, index) =&gt; {
+        const choice = document.createElement(&quot;button&quot;);
+        choice.type = &quot;button&quot;;
+        choice.className = &quot;cursor-interaction&quot;;
+        choice.textContent = panel.dataset.variant;
+        choice.addEventListener(&quot;click&quot;, () =&gt; {
+          select(index);
+          summary.focus();
+        });
+        choice.addEventListener(&quot;pointerup&quot;, (event) =&gt; {
+          if (
+            picker.open &amp;&amp;
+            event.pointerType === &quot;mouse&quot; &amp;&amp;
+            event.button === 0 &amp;&amp;
+            event.pointerId === mousePointerId
+          ) {
+            choice.click();
+          }
+        });
+        options.appendChild(choice);
+        return choice;
+      });
+      const select = (index) =&gt; {
+        const changed = active !== index;
+        active = index;
+        panels.forEach((panel, position) =&gt; {
+          panel.hidden = position !== active;
+          choices[position].setAttribute(
+            &quot;aria-current&quot;,
+            String(position === active),
+          );
+        });
+        root.dataset.activeVariant = panels[active].dataset.variant;
+        count.textContent = `${active + 1} / ${panels.length}`;
+        name.textContent = panels[active].dataset.variant;
+        picker.open = false;
+        mousePointerId = null;
+        if (changed) {
+          status.textContent = `${count.textContent}: ${name.textContent}`;
+        }
+      };
+      previous.addEventListener(&quot;click&quot;, () =&gt;
+        select((active + panels.length - 1) % panels.length),
+      );
+      next.addEventListener(&quot;click&quot;, () =&gt;
+        select((active + 1) % panels.length),
+      );
+      picker.addEventListener(&quot;keydown&quot;, (event) =&gt; {
+        if (event.key === &quot;Escape&quot; &amp;&amp; picker.open) {
+          event.preventDefault();
+          picker.open = false;
+          mousePointerId = null;
+          summary.focus();
+          return;
+        }
+        if (event.altKey || event.ctrlKey || event.metaKey) {
+          return;
+        }
+        const index = choices.indexOf(document.activeElement);
+        let nextIndex;
+        if (event.key === &quot;ArrowDown&quot;) {
+          nextIndex = index &lt; 0 ? active : (index + 1) % choices.length;
+        } else if (event.key === &quot;ArrowUp&quot;) {
+          nextIndex = index &lt; 0 ? active : (index + choices.length - 1) % choices.length;
+        } else if (picker.open &amp;&amp; event.key === &quot;Home&quot;) {
+          nextIndex = 0;
+        } else if (picker.open &amp;&amp; event.key === &quot;End&quot;) {
+          nextIndex = choices.length - 1;
+        } else {
+          return;
+        }
+        event.preventDefault();
+        picker.open = true;
+        choices[nextIndex].focus();
+      });
+      picker.addEventListener(&quot;focusout&quot;, (event) =&gt; {
+        if (!picker.contains(event.relatedTarget)) {
+          picker.open = false;
+          mousePointerId = null;
+        }
+      });
+      const dismiss = (event) =&gt; {
+        if (!summary.contains(event.target)) {
+          mousePointerId = null;
+        }
+        if (!picker.contains(event.target)) {
+          picker.open = false;
+        }
+      };
+      const endPointerSelection = () =&gt; {
+        mousePointerId = null;
+      };
+      const sizePicker = () =&gt; {
+        root.style.setProperty(
+          &quot;--viz-carousel-picker-height&quot;,
+          `${picker.open ? options.offsetHeight : 0}px`,
+        );
+      };
+      picker.addEventListener(&quot;toggle&quot;, sizePicker);
+      window.addEventListener(&quot;resize&quot;, sizePicker);
+      document.addEventListener(&quot;pointerdown&quot;, dismiss);
+      document.addEventListener(&quot;pointerup&quot;, endPointerSelection);
+      document.addEventListener(&quot;pointercancel&quot;, endPointerSelection);
+      window.addEventListener(&quot;blur&quot;, endPointerSelection);
+      window.addEventListener(&quot;pagehide&quot;, (event) =&gt; {
+        if (event.persisted) return;
+        document.removeEventListener(&quot;pointerdown&quot;, dismiss);
+        document.removeEventListener(&quot;pointerup&quot;, endPointerSelection);
+        document.removeEventListener(&quot;pointercancel&quot;, endPointerSelection);
+        window.removeEventListener(&quot;blur&quot;, endPointerSelection);
+        window.removeEventListener(&quot;resize&quot;, sizePicker);
+      });
+      root.append(controls, status);
+      select(0);
+    }
+  })();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-lucide&quot; async src=&quot;https://unpkg.com/lucide@1.17.0/dist/umd/lucide.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  const initialize = () =&gt; {
+    globalThis.lucide?.createIcons({ attrs: { width: 16, height: 16 } });
+  };
+  if (globalThis.lucide != null) {
+    initialize();
+    return;
+  }
+  document
+    .getElementById(&quot;codex-visualization-lucide&quot;)
+    ?.addEventListener(&quot;load&quot;, initialize, { once: true });
+})();
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+
+<script>(() => {
+  const frame = document.getElementById("codex-visualization");
+  if (!(frame instanceof HTMLIFrameElement)) {
+    return;
+  }
+  const isShare = document.documentElement.classList.contains(
+    "visualization-share-root",
+  );
+  let viewportHeight = globalThis.innerHeight;
+  let sizeFingerprint = null;
+  let sizeWriteTimeout;
+  let lastSize = null;
+  let pendingSize = null;
+  const storageKey = `codex:visualization-widget-state-v2:${JSON.stringify([
+    globalThis.location.pathname,
+    globalThis.location.search,
+  ])}`;
+  const sizeStorageKey = `${storageKey}:share-size-v1`;
+  const parseState = (serializedState) => {
+    if (
+      typeof serializedState !== "string" ||
+      new TextEncoder().encode(serializedState).length > 16 * 1024
+    ) {
+      throw new TypeError(
+        "Widget state must be a JSON object of at most 16 KiB",
+      );
+    }
+    /** @type {unknown} */
+    const state = JSON.parse(serializedState);
+    if (
+      state == null ||
+      typeof state !== "object" ||
+      Array.isArray(state) ||
+      ("imageIds" in state &&
+        (!Array.isArray(state.imageIds) || state.imageIds.length > 0))
+    ) {
+      throw new TypeError("Widget state must be a JSON object");
+    }
+    const storedState = { modelContent: null, privateContent: null, ...state };
+    const canonicalState = JSON.stringify(
+      storedState,
+      (_key, /** @type {unknown} */ value) => {
+        if (typeof value === "number" && !Number.isFinite(value)) {
+          throw new TypeError("Widget state must contain finite numbers");
+        }
+        return value;
+      },
+    );
+    if (new TextEncoder().encode(canonicalState).length > 16 * 1024) {
+      throw new TypeError(
+        "Widget state must be a JSON object of at most 16 KiB",
+      );
+    }
+    return storedState;
+  };
+  let storage = null;
+  let state = null;
+  try {
+    const localStorage = globalThis.localStorage;
+    const probeKey = `${storageKey}:probe`;
+    localStorage.setItem(probeKey, "1");
+    localStorage.removeItem(probeKey);
+    storage = localStorage;
+    const savedState = storage.getItem(storageKey);
+    if (savedState != null) {
+      try {
+        state = parseState(savedState);
+      } catch {
+        // Invalid saved state does not disable future writes.
+      }
+    }
+  } catch {
+    storage = null;
+  }
+  const persistSize = () => {
+    globalThis.clearTimeout(sizeWriteTimeout);
+    if (pendingSize == null) {
+      return;
+    }
+    try {
+      storage?.setItem(sizeStorageKey, pendingSize);
+    } catch {
+      // A denied or full cache must not affect the visualization.
+    }
+    pendingSize = null;
+  };
+  if (isShare) {
+    globalThis.addEventListener("pagehide", persistSize);
+  }
+  // The frame bootstrap removes this capability before running the fragment.
+  // A navigated frame or an ordinary message cannot authorize clipboard access.
+  const copyCapability = frame.hasAttribute("data-dashboard-copy")
+    ? globalThis.crypto?.randomUUID?.()
+    : undefined;
+  if (copyCapability) {
+    globalThis.addEventListener("message", async (event) => {
+      if (
+        event.source !== frame.contentWindow ||
+        event.origin !== "null" ||
+        event.data?.type !== "dashboard-copy-image" ||
+        event.data.capability !== copyCapability ||
+        event.ports.length !== 1
+      )
+        return;
+      const [reply] = event.ports;
+      const active = () =>
+        document.hasFocus() &&
+        document.activeElement === frame &&
+        globalThis.navigator.userActivation?.isActive;
+      let timeout;
+      let copied = false;
+      try {
+        if (!active()) throw new Error("Copy requires a click");
+        // Give write() the promise during the gesture. Bound the bytes just
+        // like the Page host. The browser decodes and sanitizes image/png.
+        const png = new Promise((resolve, reject) => {
+          timeout = globalThis.setTimeout(
+            () => reject(new Error("Copy expired")),
+            5000,
+          );
+          reply.onmessage = ({ data }) => {
+            if (
+              active() &&
+              data instanceof Blob &&
+              data.type === "image/png" &&
+              data.size > 0 &&
+              data.size <= 16 * 1024 * 1024
+            )
+              resolve(data);
+            else reject(new Error("Image unavailable"));
+          };
+        });
+        // Denied writes may never read the promise.
+        void png.catch(() => {});
+        await navigator.clipboard.write([
+          new ClipboardItem({ "image/png": png }),
+        ]);
+        copied = true;
+      } catch {
+        return;
+      } finally {
+        globalThis.clearTimeout(timeout);
+        reply.postMessage(copied);
+        reply.close();
+      }
+      // The guest supplies the picture. Report the write in trusted host UI.
+      const status = document.createElement("div");
+      status.setAttribute("role", "status");
+      status.style.cssText =
+        "position:fixed;bottom:16px;left:50%;transform:translateX(-50%);padding:8px 12px;border-radius:12px;background:CanvasText;color:Canvas;font:14px system-ui";
+      document.body.append(status);
+      status.textContent = "Chart image copied";
+      globalThis.setTimeout(() => status.remove(), 2400);
+    });
+  }
+  const initialGlobals = {
+    copyCapability,
+    widgetState: state,
+    statePersistence: storage == null ? "none" : "local",
+  };
+
+  const channel = new MessageChannel();
+  channel.port1.addEventListener("message", (event) => {
+    const data = event.data;
+    if (typeof data !== "object" || data == null) {
+      return;
+    }
+    if (data.type === "widget-state-write") {
+      if (!Number.isSafeInteger(data.id) || data.id <= 0) {
+        return;
+      }
+      let ok = false;
+      try {
+        if (storage != null) {
+          const state = parseState(data.state);
+          storage.setItem(storageKey, JSON.stringify(state));
+          ok = true;
+        }
+      } catch {
+        // Storage denial, quota limits, and invalid state return a failed receipt.
+      }
+      channel.port1.postMessage({
+        type: "widget-state-result",
+        id: data.id,
+        ok,
+      });
+      return;
+    }
+    if (data.type === "height") {
+      const height = data.height;
+      if (
+        typeof height !== "number" ||
+        !Number.isFinite(height) ||
+        height < 0
+      ) {
+        return;
+      }
+      if (height <= 10_000) {
+        const width = isShare && storage != null ? frame.clientWidth : null;
+        frame.style.height = Math.ceil(height) + "px";
+        if (isShare && storage != null) {
+          const size = JSON.stringify({
+            fingerprint: sizeFingerprint,
+            width,
+            viewportHeight: globalThis.innerHeight,
+            dark: globalThis.matchMedia("(prefers-color-scheme: dark)").matches,
+            scale: globalThis.devicePixelRatio,
+            height: Math.ceil(height),
+          });
+          if (size !== lastSize) {
+            lastSize = size;
+            pendingSize = size;
+            globalThis.clearTimeout(sizeWriteTimeout);
+            sizeWriteTimeout = globalThis.setTimeout(persistSize, 100);
+          }
+        }
+      }
+      if (isShare) {
+        // Keep unusually tall content accessible without accepting an unbounded height.
+        if (height > 10_000 && Number.parseFloat(frame.style.height) === 0) {
+          frame.style.removeProperty("height");
+        }
+        frame.scrolling = height > 10_000 ? "auto" : "no";
+        document.documentElement.classList.add("visualization-share-ready");
+      }
+      return;
+    }
+    if (data.type === "scroll-to") {
+      const top = data.top;
+      if (
+        typeof top === "number" &&
+        Number.isFinite(top) &&
+        top >= 0 &&
+        globalThis.navigator.userActivation?.isActive === true
+      ) {
+        globalThis.scrollTo({
+          top: Math.ceil(
+            globalThis.scrollY + frame.getBoundingClientRect().top + top,
+          ),
+        });
+      }
+      return;
+    }
+    if (data.type === "open-external") {
+      const rawHref = data.href;
+      if (typeof rawHref !== "string") {
+        return;
+      }
+      let href;
+      try {
+        const url = new URL(rawHref, document.baseURI);
+        if (url.protocol !== "https:") {
+          return;
+        }
+        href = url.href;
+      } catch {
+        return;
+      }
+      if (globalThis.navigator.userActivation?.isActive === true) {
+        const anchor = document.createElement("a");
+        anchor.href = href;
+        anchor.rel = "noopener noreferrer";
+        anchor.target = "_blank";
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+      }
+      return;
+    }
+    if (data.type === "follow-up") {
+      const prompt = data.prompt;
+      if (
+        typeof prompt !== "string" ||
+        globalThis.navigator.userActivation?.isActive !== true
+      ) {
+        return;
+      }
+      const title = data.title;
+      globalThis.prompt(typeof title === "string" ? title : prompt, prompt);
+    }
+  });
+  channel.port1.start();
+  const srcdoc = frame.dataset.srcdoc;
+  if (srcdoc == null) {
+    return;
+  }
+  globalThis.addEventListener("resize", () => {
+    const height = Number.parseFloat(frame.style.height);
+    if (!isShare && (!Number.isFinite(height) || height <= viewportHeight)) {
+      frame.style.removeProperty("height");
+    }
+    viewportHeight = globalThis.innerHeight;
+    channel.port1.postMessage({ type: "measure" });
+  });
+  frame.addEventListener(
+    "load",
+    () => {
+      frame.contentWindow?.postMessage(
+        { type: "codex-visualization-initialize" },
+        "*",
+        [channel.port2],
+      );
+    },
+    { once: true },
+  );
+  // Match the trusted bootstrap element, not the same text in an authored title.
+  const frameHtml = srcdoc.replace(
+    '<script type="application/json" id="codex-visualization-widget-state">__CODEX_VISUALIZATION_WIDGET_STATE__<\/script>',
+    () =>
+      '<script type="application/json" id="codex-visualization-widget-state">' +
+      JSON.stringify(initialGlobals).replaceAll("<", "\\u003c") +
+      "<\/script>",
+  );
+  if (isShare && storage != null) {
+    // Fingerprint the rendered document, including restored widget state, without
+    // storing its content. This is a layout cache, not a security identity.
+    let hash = 5381;
+    for (let index = 0; index < frameHtml.length; index += 1) {
+      hash = (hash * 33 + frameHtml.charCodeAt(index)) % 4_294_967_296;
+    }
+    sizeFingerprint = hash.toString(36);
+    try {
+      const size = JSON.parse(storage.getItem(sizeStorageKey) ?? "null");
+      if (
+        size?.fingerprint === sizeFingerprint &&
+        size.width === frame.clientWidth &&
+        size.viewportHeight === globalThis.innerHeight &&
+        size.dark ===
+          globalThis.matchMedia("(prefers-color-scheme: dark)").matches &&
+        size.scale === globalThis.devicePixelRatio &&
+        typeof size.height === "number" &&
+        Number.isFinite(size.height) &&
+        size.height >= 0 &&
+        size.height <= 10_000
+      ) {
+        frame.style.height = size.height + "px";
+      }
+    } catch {
+      // Ignore missing or invalid cache entries and measure the live frame.
+    }
+  }
+  frame.srcdoc = frameHtml;
+  delete frame.dataset.srcdoc;
+})();
+</script>
+</body>
+</html>
