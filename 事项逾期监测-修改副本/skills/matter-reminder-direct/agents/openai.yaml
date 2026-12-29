@@ -1,0 +1,4 @@
+interface:
+  display_name: "事项提醒独立版"
+  short_description: "按随包事项统计表筛选超期事项并在确认收件人和正文后发送京办测试消息"
+  default_prompt: "使用 $matter-reminder-direct 查询超期事项，先不发送。"
