@@ -24,7 +24,7 @@ function renderReminder(a,draft,rows,requestedPage=1){
 
 }
 function show(a,d,unknown=false,page=1,countOnly=false){
- const c=d.counts;note(a,'事项兑现进度监测 · 已逾期和风险预警均包含在在途事项中，不重复累加。');note(a,'预警规则待确认：暂按剩余 0–5 个工作日，含到期当天。');
+ const c=d.counts;
  a.insertAdjacentHTML('beforeend',`<p>统计截止至今日（${esc(d.statistics_date)}）<span class="muted"> · 推算</span></p><div class="stat-cards">${[['在途事项','progress-active'],['已逾期','overdue'],['风险预警事项','progress-warning']].map(([label,cls])=>`<div class="stat-card ${cls}"><span>${label}</span><div><strong>${c[label]}</strong><span> 项</span></div></div>`).join('')}</div>`);
  if(countOnly){actions(a,d);return;}
  const records=d.records.filter(r=>unknown?r.display_status==='待核实':d.viewStatus?r.display_status===d.viewStatus:true);
